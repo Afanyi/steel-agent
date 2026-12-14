@@ -1,0 +1,31 @@
+# Large downloads (dataset + publisher PDFs, not redistributable)
+*.zip
+*.zip.part
+literature/pdfs/
+
+# Data and run outputs
+data/
+experiments/*/*/weights/
+*.pt
+*.pth
+
+# Secrets
+.env
+.env.*
+
+# Planning docs (kept local for now)
+docs/analysis/
+docs/plans/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
