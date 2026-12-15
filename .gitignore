@@ -1,13 +1,16 @@
-# Large downloads (dataset + publisher PDFs, not redistributable)
+# Data: the 171 raw image/mask pairs in data/raw/ ARE in git (35 MB, so nobody has to fetch Zenodo).
+# Everything made from them is not.
+data/*
+!data/raw/
 *.zip
 *.zip.part
 literature/pdfs/
 
-# Data and run outputs
-scripts/
-experiments/*/*/weights/
+# Run outputs (weights, predictions). Logs in logs/ ARE committed: they are the evidence.
+outputs/
 *.pt
 *.pth
+logs/literature_cache.json
 
 # Secrets
 .env

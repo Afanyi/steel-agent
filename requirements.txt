@@ -1,0 +1,9 @@
+# Pin exact versions once the team env works (pip freeze > requirements.lock.txt).
+torch>=2.3
+segmentation-models-pytorch>=0.3.4
+numpy
+pillow
+pyyaml
+requests
+anthropic>=0.40
+matplotlib
