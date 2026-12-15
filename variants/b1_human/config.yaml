@@ -1,0 +1,8 @@
+# B1: starts as a copy of B0. Edit freely, one change per try.
+arch: Unet
+encoder: resnet34
+pretrained: true      # ImageNet weights
+lr: 0.001
+weight_decay: 0.0001
+epochs: 50
+batch_size: 8
