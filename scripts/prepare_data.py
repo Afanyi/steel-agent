@@ -5,7 +5,7 @@ by 1 px), so both are cropped to the top-left 512x512.   Masks: uint8 PNG, 0 = f
 The Zenodo masks are RGB with 3 colours (checked on samples 0, 130 and test 27):
     (62, 38, 168) dark blue  -> ferrite     -> 0
     (20, 190, 184) teal      -> martensite  -> 1
-    (249, 251, 21) yellow    -> damage      -> 255 (ignore)   <- our assumption, confirm with organisers
+    (249, 251, 21) yellow    -> damage      -> 255 (ignore)   <- team decision 15 Dec, see docs/decisions.md
 Any other colour is mapped to its nearest of the three and counted in the report.
 Image ids used in the code: <split>_<n>, e.g. val_49 (train and test both have numbers 25..31)."""
 from pathlib import Path

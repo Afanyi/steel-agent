@@ -14,4 +14,3 @@ test = Zenodo's 7 test images (same as the paper). val = 20 training images in b
 **Open (ask Heeju Ahn / Slack):**
 - The challenge says 170 pairs, 143/20/7. Zenodo has 171 (164 + 7). Which one is dropped, and is there an official list?
   If yes, move the files by that list.
-- Is damage really "ignore" (255)? That is our assumption.

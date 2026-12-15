@@ -1,6 +1,6 @@
 # FROZEN once B1-B3 start. Change only by team decision, then note it in docs/decisions.md.
 spec_version: 1
-frozen: false            # set to true (and commit) before B1-B3 start
+frozen: true            # set to true (and commit) before B1-B3 start
 
 data:
   raw: data/raw          # {train,val,test}/{input,output}/<n>.png, in git, split fixed on 15 Dec
@@ -13,8 +13,8 @@ seeds:
   final: [0, 1, 2]       # final retrain of each variant's best config
 
 budget:                  # same for humans (B1) and agents (B2/B3)
-  tries: 8               # TODO decide
-  max_epochs: 50         # TODO decide
+  tries: 8
+  max_epochs: 50
   max_minutes_per_try: 15
 
 llm:                     # B2/B3 only. Opus 5.5 does not accept temperature; effort is fixed instead.
@@ -27,6 +27,9 @@ llm:                     # B2/B3 only. Opus 5.5 does not accept temperature; eff
     claude-sonnet-5-5: {in: 2.00, out: 10.00}
     claude-haiku-5-5: {in: 0.10, out: 0.50}
   max_tokens: 16000
+  cost_cap_usd:          # we have 250 $ of credits in total. The agent stops BEFORE the next call
+    per_variant: 25      # once logs/<variant>/llm_calls.jsonl reaches this
+    total: 100           # or all logs/b*/llm_calls.jsonl together reach this (leaves a 150 $ buffer)
 
 agent_may_edit: [config.yaml, model.py]   # nothing else
 

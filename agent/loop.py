@@ -52,6 +52,12 @@ def main(variant):
         max_epochs=b["max_epochs"], max_minutes=b["max_minutes_per_try"], tries=b["tries"])
     done = len(history(variant))
     for t in range(done + 1, b["tries"] + 1):
+        try:
+            llm.check_budget(variant, spec["llm"])
+        except llm.BudgetExceeded as e:
+            logs.append(variant, "decisions.jsonl", dict(variant=variant, try_no=t, status="stopped", reason=str(e)))
+            print(f"STOP before try {t}: {e}")
+            return
         hist = json.dumps(history(variant), indent=1)
         files = f"config.yaml:\n{(work / 'config.yaml').read_text()}\n\nmodel.py:\n{(work / 'model.py').read_text()}"
         summary = llm.call(variant, t, "summary", who["summary"]["model"], who["summary"]["effort"], system,
