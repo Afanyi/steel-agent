@@ -4,7 +4,7 @@
 literature/pdfs/
 
 # Data and run outputs
-data/
+scripts/
 experiments/*/*/weights/
 *.pt
 *.pth

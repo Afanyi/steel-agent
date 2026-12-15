@@ -1,0 +1,2095 @@
+{
+ "source": "https://zenodo.org/records/11224127/files/Microstructure_Segmetation.zip",
+ "record": "https://zenodo.org/records/11224127",
+ "license": "CC BY 4.0",
+ "files": [
+  {
+   "path": "data/testing/input/25.png",
+   "source": "nnU_Net/data/testing/input/25.png",
+   "bytes": 188564,
+   "crc32": "4087a787"
+  },
+  {
+   "path": "data/testing/input/26.png",
+   "source": "nnU_Net/data/testing/input/26.png",
+   "bytes": 136400,
+   "crc32": "d40e8eef"
+  },
+  {
+   "path": "data/testing/input/27.png",
+   "source": "nnU_Net/data/testing/input/27.png",
+   "bytes": 300803,
+   "crc32": "ee59b500"
+  },
+  {
+   "path": "data/testing/input/28.png",
+   "source": "nnU_Net/data/testing/input/28.png",
+   "bytes": 253288,
+   "crc32": "9d6d7304"
+  },
+  {
+   "path": "data/testing/input/29.png",
+   "source": "nnU_Net/data/testing/input/29.png",
+   "bytes": 228487,
+   "crc32": "80ebc0cb"
+  },
+  {
+   "path": "data/testing/input/30.png",
+   "source": "nnU_Net/data/testing/input/30.png",
+   "bytes": 231865,
+   "crc32": "90b56f58"
+  },
+  {
+   "path": "data/testing/input/31.png",
+   "source": "nnU_Net/data/testing/input/31.png",
+   "bytes": 267870,
+   "crc32": "23d75dc7"
+  },
+  {
+   "path": "data/testing/output/25.png",
+   "source": "nnU_Net/data/testing/output/25.png",
+   "bytes": 10242,
+   "crc32": "47da5154"
+  },
+  {
+   "path": "data/testing/output/26.png",
+   "source": "nnU_Net/data/testing/output/26.png",
+   "bytes": 8918,
+   "crc32": "2f0c2157"
+  },
+  {
+   "path": "data/testing/output/27.png",
+   "source": "nnU_Net/data/testing/output/27.png",
+   "bytes": 10878,
+   "crc32": "25056679"
+  },
+  {
+   "path": "data/testing/output/28.png",
+   "source": "nnU_Net/data/testing/output/28.png",
+   "bytes": 10452,
+   "crc32": "5a6ad763"
+  },
+  {
+   "path": "data/testing/output/29.png",
+   "source": "nnU_Net/data/testing/output/29.png",
+   "bytes": 9472,
+   "crc32": "d7c9b3d8"
+  },
+  {
+   "path": "data/testing/output/30.png",
+   "source": "nnU_Net/data/testing/output/30.png",
+   "bytes": 7651,
+   "crc32": "1b2cc48e"
+  },
+  {
+   "path": "data/testing/output/31.png",
+   "source": "nnU_Net/data/testing/output/31.png",
+   "bytes": 13293,
+   "crc32": "88ab61ea"
+  },
+  {
+   "path": "data/training/input/0.png",
+   "source": "nnU_Net/data/training/input/0.png",
+   "bytes": 190950,
+   "crc32": "f7b0d254"
+  },
+  {
+   "path": "data/training/input/1.png",
+   "source": "nnU_Net/data/training/input/1.png",
+   "bytes": 189864,
+   "crc32": "794161f3"
+  },
+  {
+   "path": "data/training/input/10.png",
+   "source": "nnU_Net/data/training/input/10.png",
+   "bytes": 190394,
+   "crc32": "908b9b83"
+  },
+  {
+   "path": "data/training/input/100.png",
+   "source": "nnU_Net/data/training/input/100.png",
+   "bytes": 181467,
+   "crc32": "cd125851"
+  },
+  {
+   "path": "data/training/input/101.png",
+   "source": "nnU_Net/data/training/input/101.png",
+   "bytes": 178516,
+   "crc32": "95852e97"
+  },
+  {
+   "path": "data/training/input/102.png",
+   "source": "nnU_Net/data/training/input/102.png",
+   "bytes": 183535,
+   "crc32": "8f08d046"
+  },
+  {
+   "path": "data/training/input/103.png",
+   "source": "nnU_Net/data/training/input/103.png",
+   "bytes": 184366,
+   "crc32": "0fcaaa4c"
+  },
+  {
+   "path": "data/training/input/104.png",
+   "source": "nnU_Net/data/training/input/104.png",
+   "bytes": 182585,
+   "crc32": "89cc44d2"
+  },
+  {
+   "path": "data/training/input/105.png",
+   "source": "nnU_Net/data/training/input/105.png",
+   "bytes": 182526,
+   "crc32": "3f3b8cd9"
+  },
+  {
+   "path": "data/training/input/106.png",
+   "source": "nnU_Net/data/training/input/106.png",
+   "bytes": 185955,
+   "crc32": "5cb98d00"
+  },
+  {
+   "path": "data/training/input/107.png",
+   "source": "nnU_Net/data/training/input/107.png",
+   "bytes": 182764,
+   "crc32": "b92a4e7b"
+  },
+  {
+   "path": "data/training/input/108.png",
+   "source": "nnU_Net/data/training/input/108.png",
+   "bytes": 184279,
+   "crc32": "92a4ada3"
+  },
+  {
+   "path": "data/training/input/109.png",
+   "source": "nnU_Net/data/training/input/109.png",
+   "bytes": 184134,
+   "crc32": "c463383d"
+  },
+  {
+   "path": "data/training/input/11.png",
+   "source": "nnU_Net/data/training/input/11.png",
+   "bytes": 191325,
+   "crc32": "a71b9fba"
+  },
+  {
+   "path": "data/training/input/110.png",
+   "source": "nnU_Net/data/training/input/110.png",
+   "bytes": 182845,
+   "crc32": "2c2fc748"
+  },
+  {
+   "path": "data/training/input/111.png",
+   "source": "nnU_Net/data/training/input/111.png",
+   "bytes": 185325,
+   "crc32": "b8278388"
+  },
+  {
+   "path": "data/training/input/112.png",
+   "source": "nnU_Net/data/training/input/112.png",
+   "bytes": 180099,
+   "crc32": "16e2d63f"
+  },
+  {
+   "path": "data/training/input/113.png",
+   "source": "nnU_Net/data/training/input/113.png",
+   "bytes": 181299,
+   "crc32": "2bb05617"
+  },
+  {
+   "path": "data/training/input/114.png",
+   "source": "nnU_Net/data/training/input/114.png",
+   "bytes": 180007,
+   "crc32": "c65f17b1"
+  },
+  {
+   "path": "data/training/input/115.png",
+   "source": "nnU_Net/data/training/input/115.png",
+   "bytes": 181398,
+   "crc32": "48af6155"
+  },
+  {
+   "path": "data/training/input/116.png",
+   "source": "nnU_Net/data/training/input/116.png",
+   "bytes": 189098,
+   "crc32": "706f6a26"
+  },
+  {
+   "path": "data/training/input/117.png",
+   "source": "nnU_Net/data/training/input/117.png",
+   "bytes": 186188,
+   "crc32": "785ad80c"
+  },
+  {
+   "path": "data/training/input/118.png",
+   "source": "nnU_Net/data/training/input/118.png",
+   "bytes": 184534,
+   "crc32": "01a418e5"
+  },
+  {
+   "path": "data/training/input/119.png",
+   "source": "nnU_Net/data/training/input/119.png",
+   "bytes": 184218,
+   "crc32": "51864c83"
+  },
+  {
+   "path": "data/training/input/12.png",
+   "source": "nnU_Net/data/training/input/12.png",
+   "bytes": 190944,
+   "crc32": "f0770782"
+  },
+  {
+   "path": "data/training/input/120.png",
+   "source": "nnU_Net/data/training/input/120.png",
+   "bytes": 142884,
+   "crc32": "7eaa93c6"
+  },
+  {
+   "path": "data/training/input/121.png",
+   "source": "nnU_Net/data/training/input/121.png",
+   "bytes": 151491,
+   "crc32": "17fd2b0b"
+  },
+  {
+   "path": "data/training/input/122.png",
+   "source": "nnU_Net/data/training/input/122.png",
+   "bytes": 146315,
+   "crc32": "92ec3851"
+  },
+  {
+   "path": "data/training/input/123.png",
+   "source": "nnU_Net/data/training/input/123.png",
+   "bytes": 148910,
+   "crc32": "9960def7"
+  },
+  {
+   "path": "data/training/input/124.png",
+   "source": "nnU_Net/data/training/input/124.png",
+   "bytes": 264613,
+   "crc32": "f728689d"
+  },
+  {
+   "path": "data/training/input/125.png",
+   "source": "nnU_Net/data/training/input/125.png",
+   "bytes": 254671,
+   "crc32": "015ba939"
+  },
+  {
+   "path": "data/training/input/126.png",
+   "source": "nnU_Net/data/training/input/126.png",
+   "bytes": 274619,
+   "crc32": "151eff4b"
+  },
+  {
+   "path": "data/training/input/127.png",
+   "source": "nnU_Net/data/training/input/127.png",
+   "bytes": 263330,
+   "crc32": "62b77702"
+  },
+  {
+   "path": "data/training/input/128.png",
+   "source": "nnU_Net/data/training/input/128.png",
+   "bytes": 247453,
+   "crc32": "ee1dab9b"
+  },
+  {
+   "path": "data/training/input/129.png",
+   "source": "nnU_Net/data/training/input/129.png",
+   "bytes": 247656,
+   "crc32": "41603429"
+  },
+  {
+   "path": "data/training/input/13.png",
+   "source": "nnU_Net/data/training/input/13.png",
+   "bytes": 191993,
+   "crc32": "9ffbe6ec"
+  },
+  {
+   "path": "data/training/input/130.png",
+   "source": "nnU_Net/data/training/input/130.png",
+   "bytes": 243450,
+   "crc32": "3779f777"
+  },
+  {
+   "path": "data/training/input/131.png",
+   "source": "nnU_Net/data/training/input/131.png",
+   "bytes": 232685,
+   "crc32": "288a342f"
+  },
+  {
+   "path": "data/training/input/132.png",
+   "source": "nnU_Net/data/training/input/132.png",
+   "bytes": 228968,
+   "crc32": "b4221094"
+  },
+  {
+   "path": "data/training/input/133.png",
+   "source": "nnU_Net/data/training/input/133.png",
+   "bytes": 237846,
+   "crc32": "e534cb3c"
+  },
+  {
+   "path": "data/training/input/134.png",
+   "source": "nnU_Net/data/training/input/134.png",
+   "bytes": 237002,
+   "crc32": "8f4acef1"
+  },
+  {
+   "path": "data/training/input/135.png",
+   "source": "nnU_Net/data/training/input/135.png",
+   "bytes": 234595,
+   "crc32": "f4c23a6d"
+  },
+  {
+   "path": "data/training/input/136.png",
+   "source": "nnU_Net/data/training/input/136.png",
+   "bytes": 242639,
+   "crc32": "63b791fb"
+  },
+  {
+   "path": "data/training/input/137.png",
+   "source": "nnU_Net/data/training/input/137.png",
+   "bytes": 248118,
+   "crc32": "0d0bc755"
+  },
+  {
+   "path": "data/training/input/138.png",
+   "source": "nnU_Net/data/training/input/138.png",
+   "bytes": 262121,
+   "crc32": "fe523c5f"
+  },
+  {
+   "path": "data/training/input/139.png",
+   "source": "nnU_Net/data/training/input/139.png",
+   "bytes": 187696,
+   "crc32": "e4d05ee7"
+  },
+  {
+   "path": "data/training/input/14.png",
+   "source": "nnU_Net/data/training/input/14.png",
+   "bytes": 191782,
+   "crc32": "e5b2d317"
+  },
+  {
+   "path": "data/training/input/140.png",
+   "source": "nnU_Net/data/training/input/140.png",
+   "bytes": 190015,
+   "crc32": "2cbfa7c4"
+  },
+  {
+   "path": "data/training/input/141.png",
+   "source": "nnU_Net/data/training/input/141.png",
+   "bytes": 189085,
+   "crc32": "1e683671"
+  },
+  {
+   "path": "data/training/input/142.png",
+   "source": "nnU_Net/data/training/input/142.png",
+   "bytes": 189980,
+   "crc32": "03806617"
+  },
+  {
+   "path": "data/training/input/143.png",
+   "source": "nnU_Net/data/training/input/143.png",
+   "bytes": 187292,
+   "crc32": "84155bbf"
+  },
+  {
+   "path": "data/training/input/144.png",
+   "source": "nnU_Net/data/training/input/144.png",
+   "bytes": 187161,
+   "crc32": "6a6caef5"
+  },
+  {
+   "path": "data/training/input/145.png",
+   "source": "nnU_Net/data/training/input/145.png",
+   "bytes": 189549,
+   "crc32": "34328394"
+  },
+  {
+   "path": "data/training/input/146.png",
+   "source": "nnU_Net/data/training/input/146.png",
+   "bytes": 183527,
+   "crc32": "ad08a3da"
+  },
+  {
+   "path": "data/training/input/147.png",
+   "source": "nnU_Net/data/training/input/147.png",
+   "bytes": 183002,
+   "crc32": "7790da93"
+  },
+  {
+   "path": "data/training/input/148.png",
+   "source": "nnU_Net/data/training/input/148.png",
+   "bytes": 182998,
+   "crc32": "678e2601"
+  },
+  {
+   "path": "data/training/input/149.png",
+   "source": "nnU_Net/data/training/input/149.png",
+   "bytes": 183334,
+   "crc32": "3a677ff2"
+  },
+  {
+   "path": "data/training/input/15.png",
+   "source": "nnU_Net/data/training/input/15.png",
+   "bytes": 190301,
+   "crc32": "aec05161"
+  },
+  {
+   "path": "data/training/input/150.png",
+   "source": "nnU_Net/data/training/input/150.png",
+   "bytes": 182944,
+   "crc32": "bda0d9e2"
+  },
+  {
+   "path": "data/training/input/151.png",
+   "source": "nnU_Net/data/training/input/151.png",
+   "bytes": 183558,
+   "crc32": "87c1039f"
+  },
+  {
+   "path": "data/training/input/152.png",
+   "source": "nnU_Net/data/training/input/152.png",
+   "bytes": 183290,
+   "crc32": "5bd82e76"
+  },
+  {
+   "path": "data/training/input/153.png",
+   "source": "nnU_Net/data/training/input/153.png",
+   "bytes": 183371,
+   "crc32": "2017b854"
+  },
+  {
+   "path": "data/training/input/154.png",
+   "source": "nnU_Net/data/training/input/154.png",
+   "bytes": 183870,
+   "crc32": "6b79049c"
+  },
+  {
+   "path": "data/training/input/155.png",
+   "source": "nnU_Net/data/training/input/155.png",
+   "bytes": 181585,
+   "crc32": "acbab8ae"
+  },
+  {
+   "path": "data/training/input/156.png",
+   "source": "nnU_Net/data/training/input/156.png",
+   "bytes": 183503,
+   "crc32": "0ff04e89"
+  },
+  {
+   "path": "data/training/input/157.png",
+   "source": "nnU_Net/data/training/input/157.png",
+   "bytes": 182402,
+   "crc32": "812de82f"
+  },
+  {
+   "path": "data/training/input/158.png",
+   "source": "nnU_Net/data/training/input/158.png",
+   "bytes": 185963,
+   "crc32": "53eb8346"
+  },
+  {
+   "path": "data/training/input/159.png",
+   "source": "nnU_Net/data/training/input/159.png",
+   "bytes": 185862,
+   "crc32": "34bcd3cd"
+  },
+  {
+   "path": "data/training/input/16.png",
+   "source": "nnU_Net/data/training/input/16.png",
+   "bytes": 190968,
+   "crc32": "e22114c8"
+  },
+  {
+   "path": "data/training/input/160.png",
+   "source": "nnU_Net/data/training/input/160.png",
+   "bytes": 179951,
+   "crc32": "59755174"
+  },
+  {
+   "path": "data/training/input/161.png",
+   "source": "nnU_Net/data/training/input/161.png",
+   "bytes": 181913,
+   "crc32": "d27da72c"
+  },
+  {
+   "path": "data/training/input/162.png",
+   "source": "nnU_Net/data/training/input/162.png",
+   "bytes": 183674,
+   "crc32": "27c724e2"
+  },
+  {
+   "path": "data/training/input/163.png",
+   "source": "nnU_Net/data/training/input/163.png",
+   "bytes": 184515,
+   "crc32": "1d075317"
+  },
+  {
+   "path": "data/training/input/17.png",
+   "source": "nnU_Net/data/training/input/17.png",
+   "bytes": 184841,
+   "crc32": "82ec329e"
+  },
+  {
+   "path": "data/training/input/18.png",
+   "source": "nnU_Net/data/training/input/18.png",
+   "bytes": 183900,
+   "crc32": "c2204612"
+  },
+  {
+   "path": "data/training/input/19.png",
+   "source": "nnU_Net/data/training/input/19.png",
+   "bytes": 183449,
+   "crc32": "2ace3452"
+  },
+  {
+   "path": "data/training/input/2.png",
+   "source": "nnU_Net/data/training/input/2.png",
+   "bytes": 190191,
+   "crc32": "4ab16f8b"
+  },
+  {
+   "path": "data/training/input/20.png",
+   "source": "nnU_Net/data/training/input/20.png",
+   "bytes": 182410,
+   "crc32": "78cd153b"
+  },
+  {
+   "path": "data/training/input/21.png",
+   "source": "nnU_Net/data/training/input/21.png",
+   "bytes": 183558,
+   "crc32": "0969b984"
+  },
+  {
+   "path": "data/training/input/22.png",
+   "source": "nnU_Net/data/training/input/22.png",
+   "bytes": 183263,
+   "crc32": "20f0141d"
+  },
+  {
+   "path": "data/training/input/23.png",
+   "source": "nnU_Net/data/training/input/23.png",
+   "bytes": 183131,
+   "crc32": "db994fb1"
+  },
+  {
+   "path": "data/training/input/24.png",
+   "source": "nnU_Net/data/training/input/24.png",
+   "bytes": 182278,
+   "crc32": "599022ec"
+  },
+  {
+   "path": "data/training/input/25.png",
+   "source": "nnU_Net/data/training/input/25.png",
+   "bytes": 183733,
+   "crc32": "1b05691d"
+  },
+  {
+   "path": "data/training/input/26.png",
+   "source": "nnU_Net/data/training/input/26.png",
+   "bytes": 182610,
+   "crc32": "f41df179"
+  },
+  {
+   "path": "data/training/input/27.png",
+   "source": "nnU_Net/data/training/input/27.png",
+   "bytes": 184062,
+   "crc32": "1341d098"
+  },
+  {
+   "path": "data/training/input/28.png",
+   "source": "nnU_Net/data/training/input/28.png",
+   "bytes": 180917,
+   "crc32": "f93dc7cf"
+  },
+  {
+   "path": "data/training/input/29.png",
+   "source": "nnU_Net/data/training/input/29.png",
+   "bytes": 181548,
+   "crc32": "10d7afae"
+  },
+  {
+   "path": "data/training/input/3.png",
+   "source": "nnU_Net/data/training/input/3.png",
+   "bytes": 189540,
+   "crc32": "f3923a31"
+  },
+  {
+   "path": "data/training/input/30.png",
+   "source": "nnU_Net/data/training/input/30.png",
+   "bytes": 182776,
+   "crc32": "9951069f"
+  },
+  {
+   "path": "data/training/input/31.png",
+   "source": "nnU_Net/data/training/input/31.png",
+   "bytes": 182640,
+   "crc32": "91cbc899"
+  },
+  {
+   "path": "data/training/input/32.png",
+   "source": "nnU_Net/data/training/input/32.png",
+   "bytes": 183233,
+   "crc32": "ebd7b537"
+  },
+  {
+   "path": "data/training/input/33.png",
+   "source": "nnU_Net/data/training/input/33.png",
+   "bytes": 184620,
+   "crc32": "967f6f2b"
+  },
+  {
+   "path": "data/training/input/34.png",
+   "source": "nnU_Net/data/training/input/34.png",
+   "bytes": 183857,
+   "crc32": "191b42e4"
+  },
+  {
+   "path": "data/training/input/35.png",
+   "source": "nnU_Net/data/training/input/35.png",
+   "bytes": 183365,
+   "crc32": "6cb126c8"
+  },
+  {
+   "path": "data/training/input/36.png",
+   "source": "nnU_Net/data/training/input/36.png",
+   "bytes": 183972,
+   "crc32": "0379c7d9"
+  },
+  {
+   "path": "data/training/input/37.png",
+   "source": "nnU_Net/data/training/input/37.png",
+   "bytes": 183788,
+   "crc32": "9761caf5"
+  },
+  {
+   "path": "data/training/input/38.png",
+   "source": "nnU_Net/data/training/input/38.png",
+   "bytes": 183975,
+   "crc32": "3c632e18"
+  },
+  {
+   "path": "data/training/input/39.png",
+   "source": "nnU_Net/data/training/input/39.png",
+   "bytes": 184276,
+   "crc32": "b849d8a6"
+  },
+  {
+   "path": "data/training/input/4.png",
+   "source": "nnU_Net/data/training/input/4.png",
+   "bytes": 189371,
+   "crc32": "f9e0ec34"
+  },
+  {
+   "path": "data/training/input/40.png",
+   "source": "nnU_Net/data/training/input/40.png",
+   "bytes": 182673,
+   "crc32": "0a09b664"
+  },
+  {
+   "path": "data/training/input/41.png",
+   "source": "nnU_Net/data/training/input/41.png",
+   "bytes": 184209,
+   "crc32": "1f0b27ee"
+  },
+  {
+   "path": "data/training/input/42.png",
+   "source": "nnU_Net/data/training/input/42.png",
+   "bytes": 180511,
+   "crc32": "982c26db"
+  },
+  {
+   "path": "data/training/input/43.png",
+   "source": "nnU_Net/data/training/input/43.png",
+   "bytes": 181619,
+   "crc32": "80f83826"
+  },
+  {
+   "path": "data/training/input/44.png",
+   "source": "nnU_Net/data/training/input/44.png",
+   "bytes": 182250,
+   "crc32": "6932fb16"
+  },
+  {
+   "path": "data/training/input/45.png",
+   "source": "nnU_Net/data/training/input/45.png",
+   "bytes": 181384,
+   "crc32": "f32587fc"
+  },
+  {
+   "path": "data/training/input/46.png",
+   "source": "nnU_Net/data/training/input/46.png",
+   "bytes": 183475,
+   "crc32": "b8b2ece4"
+  },
+  {
+   "path": "data/training/input/47.png",
+   "source": "nnU_Net/data/training/input/47.png",
+   "bytes": 184300,
+   "crc32": "80e8b960"
+  },
+  {
+   "path": "data/training/input/48.png",
+   "source": "nnU_Net/data/training/input/48.png",
+   "bytes": 184326,
+   "crc32": "ea0513e3"
+  },
+  {
+   "path": "data/training/input/49.png",
+   "source": "nnU_Net/data/training/input/49.png",
+   "bytes": 181746,
+   "crc32": "e5bb8129"
+  },
+  {
+   "path": "data/training/input/5.png",
+   "source": "nnU_Net/data/training/input/5.png",
+   "bytes": 189058,
+   "crc32": "d2cbcb56"
+  },
+  {
+   "path": "data/training/input/50.png",
+   "source": "nnU_Net/data/training/input/50.png",
+   "bytes": 181490,
+   "crc32": "75fba56e"
+  },
+  {
+   "path": "data/training/input/51.png",
+   "source": "nnU_Net/data/training/input/51.png",
+   "bytes": 182274,
+   "crc32": "c8d988c7"
+  },
+  {
+   "path": "data/training/input/52.png",
+   "source": "nnU_Net/data/training/input/52.png",
+   "bytes": 183582,
+   "crc32": "d2d17551"
+  },
+  {
+   "path": "data/training/input/53.png",
+   "source": "nnU_Net/data/training/input/53.png",
+   "bytes": 181505,
+   "crc32": "cf1cb4f4"
+  },
+  {
+   "path": "data/training/input/54.png",
+   "source": "nnU_Net/data/training/input/54.png",
+   "bytes": 181586,
+   "crc32": "d7de6322"
+  },
+  {
+   "path": "data/training/input/55.png",
+   "source": "nnU_Net/data/training/input/55.png",
+   "bytes": 182400,
+   "crc32": "cb4dc8be"
+  },
+  {
+   "path": "data/training/input/56.png",
+   "source": "nnU_Net/data/training/input/56.png",
+   "bytes": 181976,
+   "crc32": "7c21ab41"
+  },
+  {
+   "path": "data/training/input/57.png",
+   "source": "nnU_Net/data/training/input/57.png",
+   "bytes": 182573,
+   "crc32": "db3d96b3"
+  },
+  {
+   "path": "data/training/input/58.png",
+   "source": "nnU_Net/data/training/input/58.png",
+   "bytes": 184341,
+   "crc32": "011ac0d6"
+  },
+  {
+   "path": "data/training/input/59.png",
+   "source": "nnU_Net/data/training/input/59.png",
+   "bytes": 184041,
+   "crc32": "75d77914"
+  },
+  {
+   "path": "data/training/input/6.png",
+   "source": "nnU_Net/data/training/input/6.png",
+   "bytes": 191376,
+   "crc32": "0b74f361"
+  },
+  {
+   "path": "data/training/input/60.png",
+   "source": "nnU_Net/data/training/input/60.png",
+   "bytes": 184158,
+   "crc32": "5bf63e02"
+  },
+  {
+   "path": "data/training/input/61.png",
+   "source": "nnU_Net/data/training/input/61.png",
+   "bytes": 182806,
+   "crc32": "1abc8337"
+  },
+  {
+   "path": "data/training/input/62.png",
+   "source": "nnU_Net/data/training/input/62.png",
+   "bytes": 190472,
+   "crc32": "4e6f04fe"
+  },
+  {
+   "path": "data/training/input/63.png",
+   "source": "nnU_Net/data/training/input/63.png",
+   "bytes": 190262,
+   "crc32": "625c64ae"
+  },
+  {
+   "path": "data/training/input/64.png",
+   "source": "nnU_Net/data/training/input/64.png",
+   "bytes": 189931,
+   "crc32": "8572b41e"
+  },
+  {
+   "path": "data/training/input/65.png",
+   "source": "nnU_Net/data/training/input/65.png",
+   "bytes": 188985,
+   "crc32": "779bcee9"
+  },
+  {
+   "path": "data/training/input/66.png",
+   "source": "nnU_Net/data/training/input/66.png",
+   "bytes": 189713,
+   "crc32": "5fb1b16e"
+  },
+  {
+   "path": "data/training/input/67.png",
+   "source": "nnU_Net/data/training/input/67.png",
+   "bytes": 187358,
+   "crc32": "9a6db204"
+  },
+  {
+   "path": "data/training/input/68.png",
+   "source": "nnU_Net/data/training/input/68.png",
+   "bytes": 192029,
+   "crc32": "822d018f"
+  },
+  {
+   "path": "data/training/input/69.png",
+   "source": "nnU_Net/data/training/input/69.png",
+   "bytes": 190458,
+   "crc32": "45fa30e4"
+  },
+  {
+   "path": "data/training/input/7.png",
+   "source": "nnU_Net/data/training/input/7.png",
+   "bytes": 192157,
+   "crc32": "acd88213"
+  },
+  {
+   "path": "data/training/input/70.png",
+   "source": "nnU_Net/data/training/input/70.png",
+   "bytes": 190016,
+   "crc32": "188c4df9"
+  },
+  {
+   "path": "data/training/input/71.png",
+   "source": "nnU_Net/data/training/input/71.png",
+   "bytes": 189164,
+   "crc32": "b6e4532e"
+  },
+  {
+   "path": "data/training/input/72.png",
+   "source": "nnU_Net/data/training/input/72.png",
+   "bytes": 191202,
+   "crc32": "726ea5cb"
+  },
+  {
+   "path": "data/training/input/73.png",
+   "source": "nnU_Net/data/training/input/73.png",
+   "bytes": 190283,
+   "crc32": "7099d956"
+  },
+  {
+   "path": "data/training/input/74.png",
+   "source": "nnU_Net/data/training/input/74.png",
+   "bytes": 191010,
+   "crc32": "0025359a"
+  },
+  {
+   "path": "data/training/input/75.png",
+   "source": "nnU_Net/data/training/input/75.png",
+   "bytes": 191042,
+   "crc32": "1e160b47"
+  },
+  {
+   "path": "data/training/input/76.png",
+   "source": "nnU_Net/data/training/input/76.png",
+   "bytes": 183494,
+   "crc32": "84a23c68"
+  },
+  {
+   "path": "data/training/input/77.png",
+   "source": "nnU_Net/data/training/input/77.png",
+   "bytes": 183093,
+   "crc32": "956f5c64"
+  },
+  {
+   "path": "data/training/input/78.png",
+   "source": "nnU_Net/data/training/input/78.png",
+   "bytes": 180886,
+   "crc32": "533b829a"
+  },
+  {
+   "path": "data/training/input/79.png",
+   "source": "nnU_Net/data/training/input/79.png",
+   "bytes": 180372,
+   "crc32": "913f8cd7"
+  },
+  {
+   "path": "data/training/input/8.png",
+   "source": "nnU_Net/data/training/input/8.png",
+   "bytes": 191170,
+   "crc32": "5184c99c"
+  },
+  {
+   "path": "data/training/input/80.png",
+   "source": "nnU_Net/data/training/input/80.png",
+   "bytes": 183490,
+   "crc32": "63b7701b"
+  },
+  {
+   "path": "data/training/input/81.png",
+   "source": "nnU_Net/data/training/input/81.png",
+   "bytes": 183411,
+   "crc32": "c064d7d5"
+  },
+  {
+   "path": "data/training/input/82.png",
+   "source": "nnU_Net/data/training/input/82.png",
+   "bytes": 181479,
+   "crc32": "48f81846"
+  },
+  {
+   "path": "data/training/input/83.png",
+   "source": "nnU_Net/data/training/input/83.png",
+   "bytes": 180636,
+   "crc32": "d75029db"
+  },
+  {
+   "path": "data/training/input/84.png",
+   "source": "nnU_Net/data/training/input/84.png",
+   "bytes": 178460,
+   "crc32": "862ab6f1"
+  },
+  {
+   "path": "data/training/input/85.png",
+   "source": "nnU_Net/data/training/input/85.png",
+   "bytes": 181423,
+   "crc32": "fe7924f7"
+  },
+  {
+   "path": "data/training/input/86.png",
+   "source": "nnU_Net/data/training/input/86.png",
+   "bytes": 182036,
+   "crc32": "97e2c6b5"
+  },
+  {
+   "path": "data/training/input/87.png",
+   "source": "nnU_Net/data/training/input/87.png",
+   "bytes": 180808,
+   "crc32": "74e40e4b"
+  },
+  {
+   "path": "data/training/input/88.png",
+   "source": "nnU_Net/data/training/input/88.png",
+   "bytes": 181051,
+   "crc32": "b48ee914"
+  },
+  {
+   "path": "data/training/input/89.png",
+   "source": "nnU_Net/data/training/input/89.png",
+   "bytes": 180334,
+   "crc32": "68d69538"
+  },
+  {
+   "path": "data/training/input/9.png",
+   "source": "nnU_Net/data/training/input/9.png",
+   "bytes": 191233,
+   "crc32": "6ddede7a"
+  },
+  {
+   "path": "data/training/input/90.png",
+   "source": "nnU_Net/data/training/input/90.png",
+   "bytes": 183842,
+   "crc32": "fb237f44"
+  },
+  {
+   "path": "data/training/input/91.png",
+   "source": "nnU_Net/data/training/input/91.png",
+   "bytes": 185282,
+   "crc32": "34e4c3e8"
+  },
+  {
+   "path": "data/training/input/92.png",
+   "source": "nnU_Net/data/training/input/92.png",
+   "bytes": 184745,
+   "crc32": "6a639c55"
+  },
+  {
+   "path": "data/training/input/93.png",
+   "source": "nnU_Net/data/training/input/93.png",
+   "bytes": 186548,
+   "crc32": "492d6a1c"
+  },
+  {
+   "path": "data/training/input/94.png",
+   "source": "nnU_Net/data/training/input/94.png",
+   "bytes": 184296,
+   "crc32": "9c0e8574"
+  },
+  {
+   "path": "data/training/input/95.png",
+   "source": "nnU_Net/data/training/input/95.png",
+   "bytes": 183889,
+   "crc32": "44482b8c"
+  },
+  {
+   "path": "data/training/input/96.png",
+   "source": "nnU_Net/data/training/input/96.png",
+   "bytes": 181821,
+   "crc32": "cbfcf26f"
+  },
+  {
+   "path": "data/training/input/97.png",
+   "source": "nnU_Net/data/training/input/97.png",
+   "bytes": 183079,
+   "crc32": "8741106c"
+  },
+  {
+   "path": "data/training/input/98.png",
+   "source": "nnU_Net/data/training/input/98.png",
+   "bytes": 181503,
+   "crc32": "6f8b0074"
+  },
+  {
+   "path": "data/training/input/99.png",
+   "source": "nnU_Net/data/training/input/99.png",
+   "bytes": 180761,
+   "crc32": "8e9da3f2"
+  },
+  {
+   "path": "data/training/output/0.png",
+   "source": "nnU_Net/data/training/output/0.png",
+   "bytes": 11586,
+   "crc32": "3d2b845d"
+  },
+  {
+   "path": "data/training/output/1.png",
+   "source": "nnU_Net/data/training/output/1.png",
+   "bytes": 9282,
+   "crc32": "3fca873c"
+  },
+  {
+   "path": "data/training/output/10.png",
+   "source": "nnU_Net/data/training/output/10.png",
+   "bytes": 11926,
+   "crc32": "4d6e0b64"
+  },
+  {
+   "path": "data/training/output/100.png",
+   "source": "nnU_Net/data/training/output/100.png",
+   "bytes": 10667,
+   "crc32": "b3b93911"
+  },
+  {
+   "path": "data/training/output/101.png",
+   "source": "nnU_Net/data/training/output/101.png",
+   "bytes": 7399,
+   "crc32": "22e8e36b"
+  },
+  {
+   "path": "data/training/output/102.png",
+   "source": "nnU_Net/data/training/output/102.png",
+   "bytes": 8500,
+   "crc32": "824c01ec"
+  },
+  {
+   "path": "data/training/output/103.png",
+   "source": "nnU_Net/data/training/output/103.png",
+   "bytes": 13526,
+   "crc32": "6658b15c"
+  },
+  {
+   "path": "data/training/output/104.png",
+   "source": "nnU_Net/data/training/output/104.png",
+   "bytes": 11114,
+   "crc32": "6169c0a2"
+  },
+  {
+   "path": "data/training/output/105.png",
+   "source": "nnU_Net/data/training/output/105.png",
+   "bytes": 11923,
+   "crc32": "8fb6bba2"
+  },
+  {
+   "path": "data/training/output/106.png",
+   "source": "nnU_Net/data/training/output/106.png",
+   "bytes": 11491,
+   "crc32": "5aad3fcd"
+  },
+  {
+   "path": "data/training/output/107.png",
+   "source": "nnU_Net/data/training/output/107.png",
+   "bytes": 11136,
+   "crc32": "83ab08e0"
+  },
+  {
+   "path": "data/training/output/108.png",
+   "source": "nnU_Net/data/training/output/108.png",
+   "bytes": 8650,
+   "crc32": "57bb43f8"
+  },
+  {
+   "path": "data/training/output/109.png",
+   "source": "nnU_Net/data/training/output/109.png",
+   "bytes": 9361,
+   "crc32": "d1585bf0"
+  },
+  {
+   "path": "data/training/output/11.png",
+   "source": "nnU_Net/data/training/output/11.png",
+   "bytes": 11373,
+   "crc32": "d863266e"
+  },
+  {
+   "path": "data/training/output/110.png",
+   "source": "nnU_Net/data/training/output/110.png",
+   "bytes": 9179,
+   "crc32": "40b41e6e"
+  },
+  {
+   "path": "data/training/output/111.png",
+   "source": "nnU_Net/data/training/output/111.png",
+   "bytes": 8808,
+   "crc32": "b4178a1f"
+  },
+  {
+   "path": "data/training/output/112.png",
+   "source": "nnU_Net/data/training/output/112.png",
+   "bytes": 5701,
+   "crc32": "bbf5857a"
+  },
+  {
+   "path": "data/training/output/113.png",
+   "source": "nnU_Net/data/training/output/113.png",
+   "bytes": 9858,
+   "crc32": "1590b877"
+  },
+  {
+   "path": "data/training/output/114.png",
+   "source": "nnU_Net/data/training/output/114.png",
+   "bytes": 7910,
+   "crc32": "4af6f714"
+  },
+  {
+   "path": "data/training/output/115.png",
+   "source": "nnU_Net/data/training/output/115.png",
+   "bytes": 8194,
+   "crc32": "cb006738"
+  },
+  {
+   "path": "data/training/output/116.png",
+   "source": "nnU_Net/data/training/output/116.png",
+   "bytes": 10381,
+   "crc32": "0da5372b"
+  },
+  {
+   "path": "data/training/output/117.png",
+   "source": "nnU_Net/data/training/output/117.png",
+   "bytes": 12764,
+   "crc32": "bd40e4b4"
+  },
+  {
+   "path": "data/training/output/118.png",
+   "source": "nnU_Net/data/training/output/118.png",
+   "bytes": 10473,
+   "crc32": "dfabb9f0"
+  },
+  {
+   "path": "data/training/output/119.png",
+   "source": "nnU_Net/data/training/output/119.png",
+   "bytes": 7276,
+   "crc32": "45f3781e"
+  },
+  {
+   "path": "data/training/output/12.png",
+   "source": "nnU_Net/data/training/output/12.png",
+   "bytes": 10583,
+   "crc32": "20ed44f3"
+  },
+  {
+   "path": "data/training/output/120.png",
+   "source": "nnU_Net/data/training/output/120.png",
+   "bytes": 11342,
+   "crc32": "3a159e4a"
+  },
+  {
+   "path": "data/training/output/121.png",
+   "source": "nnU_Net/data/training/output/121.png",
+   "bytes": 9850,
+   "crc32": "70968366"
+  },
+  {
+   "path": "data/training/output/122.png",
+   "source": "nnU_Net/data/training/output/122.png",
+   "bytes": 11450,
+   "crc32": "528bc676"
+  },
+  {
+   "path": "data/training/output/123.png",
+   "source": "nnU_Net/data/training/output/123.png",
+   "bytes": 11764,
+   "crc32": "1b990084"
+  },
+  {
+   "path": "data/training/output/124.png",
+   "source": "nnU_Net/data/training/output/124.png",
+   "bytes": 12825,
+   "crc32": "151b217a"
+  },
+  {
+   "path": "data/training/output/125.png",
+   "source": "nnU_Net/data/training/output/125.png",
+   "bytes": 12545,
+   "crc32": "b81aabea"
+  },
+  {
+   "path": "data/training/output/126.png",
+   "source": "nnU_Net/data/training/output/126.png",
+   "bytes": 10027,
+   "crc32": "720b2252"
+  },
+  {
+   "path": "data/training/output/127.png",
+   "source": "nnU_Net/data/training/output/127.png",
+   "bytes": 12432,
+   "crc32": "9a87b9e3"
+  },
+  {
+   "path": "data/training/output/128.png",
+   "source": "nnU_Net/data/training/output/128.png",
+   "bytes": 9157,
+   "crc32": "74d882eb"
+  },
+  {
+   "path": "data/training/output/129.png",
+   "source": "nnU_Net/data/training/output/129.png",
+   "bytes": 6483,
+   "crc32": "98a41eab"
+  },
+  {
+   "path": "data/training/output/13.png",
+   "source": "nnU_Net/data/training/output/13.png",
+   "bytes": 13170,
+   "crc32": "0d6c28f2"
+  },
+  {
+   "path": "data/training/output/130.png",
+   "source": "nnU_Net/data/training/output/130.png",
+   "bytes": 11595,
+   "crc32": "9022c8ba"
+  },
+  {
+   "path": "data/training/output/131.png",
+   "source": "nnU_Net/data/training/output/131.png",
+   "bytes": 8919,
+   "crc32": "2a056cd2"
+  },
+  {
+   "path": "data/training/output/132.png",
+   "source": "nnU_Net/data/training/output/132.png",
+   "bytes": 5462,
+   "crc32": "32d21fc3"
+  },
+  {
+   "path": "data/training/output/133.png",
+   "source": "nnU_Net/data/training/output/133.png",
+   "bytes": 11138,
+   "crc32": "f2107704"
+  },
+  {
+   "path": "data/training/output/134.png",
+   "source": "nnU_Net/data/training/output/134.png",
+   "bytes": 13039,
+   "crc32": "31df7903"
+  },
+  {
+   "path": "data/training/output/135.png",
+   "source": "nnU_Net/data/training/output/135.png",
+   "bytes": 13178,
+   "crc32": "d643cb15"
+  },
+  {
+   "path": "data/training/output/136.png",
+   "source": "nnU_Net/data/training/output/136.png",
+   "bytes": 8511,
+   "crc32": "a9939f0b"
+  },
+  {
+   "path": "data/training/output/137.png",
+   "source": "nnU_Net/data/training/output/137.png",
+   "bytes": 11248,
+   "crc32": "45dc3d37"
+  },
+  {
+   "path": "data/training/output/138.png",
+   "source": "nnU_Net/data/training/output/138.png",
+   "bytes": 13804,
+   "crc32": "a5902b87"
+  },
+  {
+   "path": "data/training/output/139.png",
+   "source": "nnU_Net/data/training/output/139.png",
+   "bytes": 9621,
+   "crc32": "cb354ece"
+  },
+  {
+   "path": "data/training/output/14.png",
+   "source": "nnU_Net/data/training/output/14.png",
+   "bytes": 11742,
+   "crc32": "707a185d"
+  },
+  {
+   "path": "data/training/output/140.png",
+   "source": "nnU_Net/data/training/output/140.png",
+   "bytes": 10470,
+   "crc32": "ad0fa285"
+  },
+  {
+   "path": "data/training/output/141.png",
+   "source": "nnU_Net/data/training/output/141.png",
+   "bytes": 11036,
+   "crc32": "e75034e0"
+  },
+  {
+   "path": "data/training/output/142.png",
+   "source": "nnU_Net/data/training/output/142.png",
+   "bytes": 9578,
+   "crc32": "a789ca40"
+  },
+  {
+   "path": "data/training/output/143.png",
+   "source": "nnU_Net/data/training/output/143.png",
+   "bytes": 7346,
+   "crc32": "881c0475"
+  },
+  {
+   "path": "data/training/output/144.png",
+   "source": "nnU_Net/data/training/output/144.png",
+   "bytes": 7327,
+   "crc32": "8a6b8d04"
+  },
+  {
+   "path": "data/training/output/145.png",
+   "source": "nnU_Net/data/training/output/145.png",
+   "bytes": 10578,
+   "crc32": "3cb6a40f"
+  },
+  {
+   "path": "data/training/output/146.png",
+   "source": "nnU_Net/data/training/output/146.png",
+   "bytes": 9008,
+   "crc32": "a509e0c0"
+  },
+  {
+   "path": "data/training/output/147.png",
+   "source": "nnU_Net/data/training/output/147.png",
+   "bytes": 7302,
+   "crc32": "54f8146f"
+  },
+  {
+   "path": "data/training/output/148.png",
+   "source": "nnU_Net/data/training/output/148.png",
+   "bytes": 8954,
+   "crc32": "050afafc"
+  },
+  {
+   "path": "data/training/output/149.png",
+   "source": "nnU_Net/data/training/output/149.png",
+   "bytes": 8931,
+   "crc32": "abe37f2f"
+  },
+  {
+   "path": "data/training/output/15.png",
+   "source": "nnU_Net/data/training/output/15.png",
+   "bytes": 9869,
+   "crc32": "dafc8a11"
+  },
+  {
+   "path": "data/training/output/150.png",
+   "source": "nnU_Net/data/training/output/150.png",
+   "bytes": 8023,
+   "crc32": "aea65ad5"
+  },
+  {
+   "path": "data/training/output/151.png",
+   "source": "nnU_Net/data/training/output/151.png",
+   "bytes": 9287,
+   "crc32": "b66df250"
+  },
+  {
+   "path": "data/training/output/152.png",
+   "source": "nnU_Net/data/training/output/152.png",
+   "bytes": 9132,
+   "crc32": "f4f2f1e3"
+  },
+  {
+   "path": "data/training/output/153.png",
+   "source": "nnU_Net/data/training/output/153.png",
+   "bytes": 7111,
+   "crc32": "dec26a2e"
+  },
+  {
+   "path": "data/training/output/154.png",
+   "source": "nnU_Net/data/training/output/154.png",
+   "bytes": 7924,
+   "crc32": "ad519c7c"
+  },
+  {
+   "path": "data/training/output/155.png",
+   "source": "nnU_Net/data/training/output/155.png",
+   "bytes": 7128,
+   "crc32": "c9fdefe1"
+  },
+  {
+   "path": "data/training/output/156.png",
+   "source": "nnU_Net/data/training/output/156.png",
+   "bytes": 8021,
+   "crc32": "052da88d"
+  },
+  {
+   "path": "data/training/output/157.png",
+   "source": "nnU_Net/data/training/output/157.png",
+   "bytes": 9068,
+   "crc32": "4bd2f35b"
+  },
+  {
+   "path": "data/training/output/158.png",
+   "source": "nnU_Net/data/training/output/158.png",
+   "bytes": 11096,
+   "crc32": "b15f4a20"
+  },
+  {
+   "path": "data/training/output/159.png",
+   "source": "nnU_Net/data/training/output/159.png",
+   "bytes": 9501,
+   "crc32": "14cb0063"
+  },
+  {
+   "path": "data/training/output/16.png",
+   "source": "nnU_Net/data/training/output/16.png",
+   "bytes": 11238,
+   "crc32": "32d109da"
+  },
+  {
+   "path": "data/training/output/160.png",
+   "source": "nnU_Net/data/training/output/160.png",
+   "bytes": 9797,
+   "crc32": "1f04b1a9"
+  },
+  {
+   "path": "data/training/output/161.png",
+   "source": "nnU_Net/data/training/output/161.png",
+   "bytes": 10549,
+   "crc32": "1a13499d"
+  },
+  {
+   "path": "data/training/output/162.png",
+   "source": "nnU_Net/data/training/output/162.png",
+   "bytes": 8958,
+   "crc32": "e3544146"
+  },
+  {
+   "path": "data/training/output/163.png",
+   "source": "nnU_Net/data/training/output/163.png",
+   "bytes": 9004,
+   "crc32": "ed5c0bf6"
+  },
+  {
+   "path": "data/training/output/17.png",
+   "source": "nnU_Net/data/training/output/17.png",
+   "bytes": 12974,
+   "crc32": "210b9e29"
+  },
+  {
+   "path": "data/training/output/18.png",
+   "source": "nnU_Net/data/training/output/18.png",
+   "bytes": 9816,
+   "crc32": "8caa3d40"
+  },
+  {
+   "path": "data/training/output/19.png",
+   "source": "nnU_Net/data/training/output/19.png",
+   "bytes": 9201,
+   "crc32": "5572d255"
+  },
+  {
+   "path": "data/training/output/2.png",
+   "source": "nnU_Net/data/training/output/2.png",
+   "bytes": 9346,
+   "crc32": "6d62f42f"
+  },
+  {
+   "path": "data/training/output/20.png",
+   "source": "nnU_Net/data/training/output/20.png",
+   "bytes": 7779,
+   "crc32": "1455d708"
+  },
+  {
+   "path": "data/training/output/21.png",
+   "source": "nnU_Net/data/training/output/21.png",
+   "bytes": 8627,
+   "crc32": "f52a43ef"
+  },
+  {
+   "path": "data/training/output/22.png",
+   "source": "nnU_Net/data/training/output/22.png",
+   "bytes": 8781,
+   "crc32": "12461d73"
+  },
+  {
+   "path": "data/training/output/23.png",
+   "source": "nnU_Net/data/training/output/23.png",
+   "bytes": 9171,
+   "crc32": "9e83e1b7"
+  },
+  {
+   "path": "data/training/output/24.png",
+   "source": "nnU_Net/data/training/output/24.png",
+   "bytes": 7052,
+   "crc32": "4e3a73c8"
+  },
+  {
+   "path": "data/training/output/25.png",
+   "source": "nnU_Net/data/training/output/25.png",
+   "bytes": 8980,
+   "crc32": "e1629881"
+  },
+  {
+   "path": "data/training/output/26.png",
+   "source": "nnU_Net/data/training/output/26.png",
+   "bytes": 7149,
+   "crc32": "d07d874e"
+  },
+  {
+   "path": "data/training/output/27.png",
+   "source": "nnU_Net/data/training/output/27.png",
+   "bytes": 10006,
+   "crc32": "0c5e316b"
+  },
+  {
+   "path": "data/training/output/28.png",
+   "source": "nnU_Net/data/training/output/28.png",
+   "bytes": 7304,
+   "crc32": "4f6293a7"
+  },
+  {
+   "path": "data/training/output/29.png",
+   "source": "nnU_Net/data/training/output/29.png",
+   "bytes": 9743,
+   "crc32": "62ae323b"
+  },
+  {
+   "path": "data/training/output/3.png",
+   "source": "nnU_Net/data/training/output/3.png",
+   "bytes": 9459,
+   "crc32": "37aabc17"
+  },
+  {
+   "path": "data/training/output/30.png",
+   "source": "nnU_Net/data/training/output/30.png",
+   "bytes": 10522,
+   "crc32": "2c5713bb"
+  },
+  {
+   "path": "data/training/output/31.png",
+   "source": "nnU_Net/data/training/output/31.png",
+   "bytes": 7533,
+   "crc32": "3af4acbc"
+  },
+  {
+   "path": "data/training/output/32.png",
+   "source": "nnU_Net/data/training/output/32.png",
+   "bytes": 7364,
+   "crc32": "25cd3dfc"
+  },
+  {
+   "path": "data/training/output/33.png",
+   "source": "nnU_Net/data/training/output/33.png",
+   "bytes": 10891,
+   "crc32": "69f20a95"
+  },
+  {
+   "path": "data/training/output/34.png",
+   "source": "nnU_Net/data/training/output/34.png",
+   "bytes": 10311,
+   "crc32": "7b6d665b"
+  },
+  {
+   "path": "data/training/output/35.png",
+   "source": "nnU_Net/data/training/output/35.png",
+   "bytes": 6291,
+   "crc32": "eed4129f"
+  },
+  {
+   "path": "data/training/output/36.png",
+   "source": "nnU_Net/data/training/output/36.png",
+   "bytes": 8596,
+   "crc32": "900bfbbf"
+  },
+  {
+   "path": "data/training/output/37.png",
+   "source": "nnU_Net/data/training/output/37.png",
+   "bytes": 9052,
+   "crc32": "1dafbfa2"
+  },
+  {
+   "path": "data/training/output/38.png",
+   "source": "nnU_Net/data/training/output/38.png",
+   "bytes": 8367,
+   "crc32": "042f6e41"
+  },
+  {
+   "path": "data/training/output/39.png",
+   "source": "nnU_Net/data/training/output/39.png",
+   "bytes": 7001,
+   "crc32": "c974e806"
+  },
+  {
+   "path": "data/training/output/4.png",
+   "source": "nnU_Net/data/training/output/4.png",
+   "bytes": 8891,
+   "crc32": "ef8cb62a"
+  },
+  {
+   "path": "data/training/output/40.png",
+   "source": "nnU_Net/data/training/output/40.png",
+   "bytes": 5397,
+   "crc32": "7f33149d"
+  },
+  {
+   "path": "data/training/output/41.png",
+   "source": "nnU_Net/data/training/output/41.png",
+   "bytes": 8390,
+   "crc32": "3316dcd3"
+  },
+  {
+   "path": "data/training/output/42.png",
+   "source": "nnU_Net/data/training/output/42.png",
+   "bytes": 7996,
+   "crc32": "bd61efb9"
+  },
+  {
+   "path": "data/training/output/43.png",
+   "source": "nnU_Net/data/training/output/43.png",
+   "bytes": 5000,
+   "crc32": "51fd6021"
+  },
+  {
+   "path": "data/training/output/44.png",
+   "source": "nnU_Net/data/training/output/44.png",
+   "bytes": 6847,
+   "crc32": "88226ea5"
+  },
+  {
+   "path": "data/training/output/45.png",
+   "source": "nnU_Net/data/training/output/45.png",
+   "bytes": 5827,
+   "crc32": "789ade07"
+  },
+  {
+   "path": "data/training/output/46.png",
+   "source": "nnU_Net/data/training/output/46.png",
+   "bytes": 9097,
+   "crc32": "954c0547"
+  },
+  {
+   "path": "data/training/output/47.png",
+   "source": "nnU_Net/data/training/output/47.png",
+   "bytes": 9514,
+   "crc32": "08fab22b"
+  },
+  {
+   "path": "data/training/output/48.png",
+   "source": "nnU_Net/data/training/output/48.png",
+   "bytes": 8680,
+   "crc32": "776d489d"
+  },
+  {
+   "path": "data/training/output/49.png",
+   "source": "nnU_Net/data/training/output/49.png",
+   "bytes": 8858,
+   "crc32": "91b4b82c"
+  },
+  {
+   "path": "data/training/output/5.png",
+   "source": "nnU_Net/data/training/output/5.png",
+   "bytes": 7915,
+   "crc32": "dcb23bf0"
+  },
+  {
+   "path": "data/training/output/50.png",
+   "source": "nnU_Net/data/training/output/50.png",
+   "bytes": 7711,
+   "crc32": "0a9952bc"
+  },
+  {
+   "path": "data/training/output/51.png",
+   "source": "nnU_Net/data/training/output/51.png",
+   "bytes": 9015,
+   "crc32": "d8ae7f99"
+  },
+  {
+   "path": "data/training/output/52.png",
+   "source": "nnU_Net/data/training/output/52.png",
+   "bytes": 9301,
+   "crc32": "1b151660"
+  },
+  {
+   "path": "data/training/output/53.png",
+   "source": "nnU_Net/data/training/output/53.png",
+   "bytes": 6480,
+   "crc32": "0fb8b198"
+  },
+  {
+   "path": "data/training/output/54.png",
+   "source": "nnU_Net/data/training/output/54.png",
+   "bytes": 8202,
+   "crc32": "785dc6bf"
+  },
+  {
+   "path": "data/training/output/55.png",
+   "source": "nnU_Net/data/training/output/55.png",
+   "bytes": 9291,
+   "crc32": "5de0e10c"
+  },
+  {
+   "path": "data/training/output/56.png",
+   "source": "nnU_Net/data/training/output/56.png",
+   "bytes": 7671,
+   "crc32": "6b9f45a2"
+  },
+  {
+   "path": "data/training/output/57.png",
+   "source": "nnU_Net/data/training/output/57.png",
+   "bytes": 9216,
+   "crc32": "9e820c4e"
+  },
+  {
+   "path": "data/training/output/58.png",
+   "source": "nnU_Net/data/training/output/58.png",
+   "bytes": 8591,
+   "crc32": "a4586f75"
+  },
+  {
+   "path": "data/training/output/59.png",
+   "source": "nnU_Net/data/training/output/59.png",
+   "bytes": 8118,
+   "crc32": "440130b6"
+  },
+  {
+   "path": "data/training/output/6.png",
+   "source": "nnU_Net/data/training/output/6.png",
+   "bytes": 10708,
+   "crc32": "8e861964"
+  },
+  {
+   "path": "data/training/output/60.png",
+   "source": "nnU_Net/data/training/output/60.png",
+   "bytes": 8957,
+   "crc32": "f50a1aaa"
+  },
+  {
+   "path": "data/training/output/61.png",
+   "source": "nnU_Net/data/training/output/61.png",
+   "bytes": 5746,
+   "crc32": "c03457ab"
+  },
+  {
+   "path": "data/training/output/62.png",
+   "source": "nnU_Net/data/training/output/62.png",
+   "bytes": 10544,
+   "crc32": "69a5a8d7"
+  },
+  {
+   "path": "data/training/output/63.png",
+   "source": "nnU_Net/data/training/output/63.png",
+   "bytes": 9407,
+   "crc32": "1088c685"
+  },
+  {
+   "path": "data/training/output/64.png",
+   "source": "nnU_Net/data/training/output/64.png",
+   "bytes": 10652,
+   "crc32": "a7f857d4"
+  },
+  {
+   "path": "data/training/output/65.png",
+   "source": "nnU_Net/data/training/output/65.png",
+   "bytes": 11084,
+   "crc32": "c6f85fb0"
+  },
+  {
+   "path": "data/training/output/66.png",
+   "source": "nnU_Net/data/training/output/66.png",
+   "bytes": 10441,
+   "crc32": "78feecc9"
+  },
+  {
+   "path": "data/training/output/67.png",
+   "source": "nnU_Net/data/training/output/67.png",
+   "bytes": 6816,
+   "crc32": "78603778"
+  },
+  {
+   "path": "data/training/output/68.png",
+   "source": "nnU_Net/data/training/output/68.png",
+   "bytes": 12158,
+   "crc32": "f8c79fbc"
+  },
+  {
+   "path": "data/training/output/69.png",
+   "source": "nnU_Net/data/training/output/69.png",
+   "bytes": 10154,
+   "crc32": "f57d2636"
+  },
+  {
+   "path": "data/training/output/7.png",
+   "source": "nnU_Net/data/training/output/7.png",
+   "bytes": 11626,
+   "crc32": "3d69ddc6"
+  },
+  {
+   "path": "data/training/output/70.png",
+   "source": "nnU_Net/data/training/output/70.png",
+   "bytes": 11004,
+   "crc32": "604af87f"
+  },
+  {
+   "path": "data/training/output/71.png",
+   "source": "nnU_Net/data/training/output/71.png",
+   "bytes": 9441,
+   "crc32": "0fe7cac2"
+  },
+  {
+   "path": "data/training/output/72.png",
+   "source": "nnU_Net/data/training/output/72.png",
+   "bytes": 11768,
+   "crc32": "4c3b315b"
+  },
+  {
+   "path": "data/training/output/73.png",
+   "source": "nnU_Net/data/training/output/73.png",
+   "bytes": 10404,
+   "crc32": "abcbd84c"
+  },
+  {
+   "path": "data/training/output/74.png",
+   "source": "nnU_Net/data/training/output/74.png",
+   "bytes": 11288,
+   "crc32": "1cb75553"
+  },
+  {
+   "path": "data/training/output/75.png",
+   "source": "nnU_Net/data/training/output/75.png",
+   "bytes": 9139,
+   "crc32": "cd24b382"
+  },
+  {
+   "path": "data/training/output/76.png",
+   "source": "nnU_Net/data/training/output/76.png",
+   "bytes": 7209,
+   "crc32": "cb44a5c6"
+  },
+  {
+   "path": "data/training/output/77.png",
+   "source": "nnU_Net/data/training/output/77.png",
+   "bytes": 8029,
+   "crc32": "4d09bcaa"
+  },
+  {
+   "path": "data/training/output/78.png",
+   "source": "nnU_Net/data/training/output/78.png",
+   "bytes": 6350,
+   "crc32": "a8bbb10d"
+  },
+  {
+   "path": "data/training/output/79.png",
+   "source": "nnU_Net/data/training/output/79.png",
+   "bytes": 6957,
+   "crc32": "514d8197"
+  },
+  {
+   "path": "data/training/output/8.png",
+   "source": "nnU_Net/data/training/output/8.png",
+   "bytes": 11615,
+   "crc32": "97c4ee86"
+  },
+  {
+   "path": "data/training/output/80.png",
+   "source": "nnU_Net/data/training/output/80.png",
+   "bytes": 7986,
+   "crc32": "42e55cb9"
+  },
+  {
+   "path": "data/training/output/81.png",
+   "source": "nnU_Net/data/training/output/81.png",
+   "bytes": 6072,
+   "crc32": "06a29c7c"
+  },
+  {
+   "path": "data/training/output/82.png",
+   "source": "nnU_Net/data/training/output/82.png",
+   "bytes": 8400,
+   "crc32": "0d1287b5"
+  },
+  {
+   "path": "data/training/output/83.png",
+   "source": "nnU_Net/data/training/output/83.png",
+   "bytes": 7733,
+   "crc32": "a66803ac"
+  },
+  {
+   "path": "data/training/output/84.png",
+   "source": "nnU_Net/data/training/output/84.png",
+   "bytes": 7560,
+   "crc32": "eb66675b"
+  },
+  {
+   "path": "data/training/output/85.png",
+   "source": "nnU_Net/data/training/output/85.png",
+   "bytes": 7624,
+   "crc32": "7f2488fc"
+  },
+  {
+   "path": "data/training/output/86.png",
+   "source": "nnU_Net/data/training/output/86.png",
+   "bytes": 9428,
+   "crc32": "0f89abc6"
+  },
+  {
+   "path": "data/training/output/87.png",
+   "source": "nnU_Net/data/training/output/87.png",
+   "bytes": 7698,
+   "crc32": "67733c74"
+  },
+  {
+   "path": "data/training/output/88.png",
+   "source": "nnU_Net/data/training/output/88.png",
+   "bytes": 6256,
+   "crc32": "fc23ed86"
+  },
+  {
+   "path": "data/training/output/89.png",
+   "source": "nnU_Net/data/training/output/89.png",
+   "bytes": 8249,
+   "crc32": "aeed854f"
+  },
+  {
+   "path": "data/training/output/9.png",
+   "source": "nnU_Net/data/training/output/9.png",
+   "bytes": 11540,
+   "crc32": "e7224b3f"
+  },
+  {
+   "path": "data/training/output/90.png",
+   "source": "nnU_Net/data/training/output/90.png",
+   "bytes": 10713,
+   "crc32": "7e328b4b"
+  },
+  {
+   "path": "data/training/output/91.png",
+   "source": "nnU_Net/data/training/output/91.png",
+   "bytes": 12505,
+   "crc32": "933be127"
+  },
+  {
+   "path": "data/training/output/92.png",
+   "source": "nnU_Net/data/training/output/92.png",
+   "bytes": 9041,
+   "crc32": "7365ba7a"
+  },
+  {
+   "path": "data/training/output/93.png",
+   "source": "nnU_Net/data/training/output/93.png",
+   "bytes": 9992,
+   "crc32": "0fcf4a50"
+  },
+  {
+   "path": "data/training/output/94.png",
+   "source": "nnU_Net/data/training/output/94.png",
+   "bytes": 9454,
+   "crc32": "3cb7182b"
+  },
+  {
+   "path": "data/training/output/95.png",
+   "source": "nnU_Net/data/training/output/95.png",
+   "bytes": 5346,
+   "crc32": "6f8426b6"
+  },
+  {
+   "path": "data/training/output/96.png",
+   "source": "nnU_Net/data/training/output/96.png",
+   "bytes": 9036,
+   "crc32": "389b09b3"
+  },
+  {
+   "path": "data/training/output/97.png",
+   "source": "nnU_Net/data/training/output/97.png",
+   "bytes": 8879,
+   "crc32": "3a17325c"
+  },
+  {
+   "path": "data/training/output/98.png",
+   "source": "nnU_Net/data/training/output/98.png",
+   "bytes": 7100,
+   "crc32": "d459d56c"
+  },
+  {
+   "path": "data/training/output/99.png",
+   "source": "nnU_Net/data/training/output/99.png",
+   "bytes": 8910,
+   "crc32": "616f34f3"
+  },
+  {
+   "path": "nnUNet_raw_data_base/nnUNet_raw_data/Task150_imm/dataset.json",
+   "source": "nnU_Net/nnUNet_raw_data_base/nnUNet_raw_data/Task150_imm/dataset.json",
+   "bytes": 21450,
+   "crc32": "edb569cc"
+  },
+  {
+   "path": "Split_dateien/Splits_Final_DataAugmentation/splits_final.pkl",
+   "source": "nnU_Net/Split_dateien/Splits_Final_DataAugmentation/splits_final.pkl",
+   "bytes": 8243,
+   "crc32": "5ed462da"
+  },
+  {
+   "path": "Split_dateien/Splits_Final_ohne_Augmentation/splits_final.pkl",
+   "source": "nnU_Net/Split_dateien/Splits_Final_ohne_Augmentation/splits_final.pkl",
+   "bytes": 2166,
+   "crc32": "5504a532"
+  },
+  {
+   "path": "3_Application/Phase_Fraction/DataPoint.txt",
+   "source": "Microstructure_Segmetation/3_Application/Phase_Fraction/DataPoint.txt",
+   "bytes": 1405,
+   "crc32": "456f0795"
+  },
+  {
+   "path": "3_Application/Phase_Fraction/Mean_Med_PhaseFraction.ipynb",
+   "source": "Microstructure_Segmetation/3_Application/Phase_Fraction/Mean_Med_PhaseFraction.ipynb",
+   "bytes": 73077,
+   "crc32": "d1d83558"
+  },
+  {
+   "path": "3_Application/Phase_Fraction/MF.py",
+   "source": "Microstructure_Segmetation/3_Application/Phase_Fraction/MF.py",
+   "bytes": 1405,
+   "crc32": "456f0795"
+  }
+ ]
+}
