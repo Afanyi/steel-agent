@@ -11,6 +11,8 @@ blue → 0 ferrite, teal → 1 martensite, yellow (damage, <1 % of pixels) → 2
 test = Zenodo's 7 test images (same as the paper). val = 20 training images in blocks of 4 neighbouring ids
 (seed 0), so neighbouring crops don't end up on both sides. train = the other 144. Made once by `scripts/make_split.py`.
 
-**Open (ask Heeju Ahn / Slack):**
-- The challenge says 170 pairs, 143/20/7. Zenodo has 171 (164 + 7). Which one is dropped, and is there an official list?
-  If yes, move the files by that list.
+**170 vs 171 (decided 16 Dec):** the challenge says 170 pairs (143/20/7), Zenodo has 171 (164 + 7). With no official
+list and no answer from the organiser, we keep all 171, i.e. 144/20/7 (see docs/decisions.md).
+
+**Sealed test set:** `test_set.sha256` holds the SHA-256 of the 14 test files. `python scripts/seal_test_set.py` checks
+them, checks that no test image is a copy of a train/val image, and counts the test evaluations per variant.
