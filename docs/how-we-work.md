@@ -22,8 +22,7 @@ A bug in frozen code? Fix it on main, note it in `docs/decisions.md`, and everyo
 **Time log** (`logs/<variant>/time_log.csv`, by hand): one row per work block. Setup work goes in `logs/b0/`.
 `counts_for_comparison = no` for setup and reading-in.
 
-**Final step (A, on main after merging)**: for each variant, retrain its best config with seeds 0, 1, 2
-(`--seed N --tag final`), run `steelseg.evaluate --final` on each, then `report/make_report.py`.
+**Final step (A, on main after merging)**: `notebooks/final_eval_colab.ipynb` (or `python report/final_eval.py`) retrains the best config of each variant with seeds 0, 1, 2 and scores each model once on test (logs: `final_runs.jsonl`, `test_results.jsonl`). Then `python scripts/seal_test_set.py` and `python report/make_report.py`.
 
 **Git**: small commits, message starts with the variant, e.g. `b1: try 3 focal loss`.
 Logs are committed (they are the evidence). Weights and data are not.
