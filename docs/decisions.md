@@ -8,3 +8,4 @@ One line per team decision that changes the spec, split or rules. Newest at the 
 | 15 Dec | Damage pixels (yellow) -> 255 ignore (final) | Challenge has only ferrite/martensite/ignore; organiser did not answer | team |
 | 15 Dec | Split stored as folders `data/raw/{train,val,test}` (144/20/7) instead of lists | Easier to see and use | team |
 | 16 Dec | Environments managed with uv: dependencies in `pyproject.toml`, exact versions in `uv.lock`; `requirements.txt` kept for pip/Colab | Everyone (and the client) gets the same library versions | Arthur |
+| 16 Dec | Metric tests added (`tests/test_metrics.py`) and Dice martensite added to the report (Dice = 2 IoU / (1 + IoU), from the frozen pooled IoU) | The proposal requires Dice; the frozen scoring code stays unchanged | Arthur |
