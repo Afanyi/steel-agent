@@ -17,19 +17,22 @@ budget:                  # same for humans (B1) and agents (B2/B3)
   max_epochs: 50
   max_minutes_per_try: 15
 
-llm:                     # B2/B3 only. Opus 5.5 does not accept temperature; effort is fixed instead.
-  b2: {model: claude-opus-5-5, effort: medium}
-  b3:
-    cheap:  {model: claude-haiku-5-5, effort: low}     # summarising logs, reading abstracts
-    strong: {model: claude-opus-5-5, effort: high}     # planning the next change, writing code
+llm:                     # B2/B3 only. No temperature on these models; thinking is always on, effort is fixed instead.
+  b2: {model: claude-fable-5-2, effort: high}           # B2: the strongest model for every step (decision 16 Dec)
+  b3:                                                   # B3: same strongest model for planning, cheaper ones elsewhere
+    cheap:   {model: claude-haiku-5-5, effort: low}     # summarising results, writing search queries
+    planner: {model: claude-fable-5-2, effort: high}    # choosing the next change (hypothesis + paper)
+    coder:   {model: claude-opus-5-5, effort: high}     # writing config.yaml + model.py for that change
   price_usd_per_mtok:    # for cost logging (Anthropic list price, Nov 2026, check before use)
+    claude-fable-5-2: {in: 8.00, out: 40.00}
     claude-opus-5-5:  {in: 4.00, out: 20.00}
     claude-sonnet-5-5: {in: 2.00, out: 10.00}
     claude-haiku-5-5: {in: 0.10, out: 0.50}
-  max_tokens: 16000
+  max_tokens: 32000      # includes thinking; calls are streamed, so long answers do not time out
   cost_cap_usd:          # we have 250 $ of credits in total. The agent stops BEFORE the next call
-    per_variant: 25      # once logs/<variant>/llm_calls.jsonl reaches this
-    total: 100           # or all logs/b*/llm_calls.jsonl together reach this (leaves a 150 $ buffer)
+    per_variant: 50      # once logs/<variant>/llm_calls.jsonl reaches this (can overshoot by one call, ~1-2 $)
+    total: 110           # or all logs/b*/llm_calls.jsonl together reach this. 2 x 50 + room for that overshoot,
+                         # so B3 is not cut short by B2's last call. Leaves a 140 $ buffer.
 
 agent_may_edit: [config.yaml, model.py]   # nothing else
 
