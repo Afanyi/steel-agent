@@ -10,6 +10,7 @@ everyone uses are pinned in `uv.lock` (both in git).
 uv sync                            # creates .venv/ with the exact versions from uv.lock
 .venv\Scripts\activate             # Windows (macOS/Linux: source .venv/bin/activate)
 python scripts/prepare_data.py     # data/raw/{train,val,test} (in git) -> data/processed/ (labels 0/1/255)
+python tests/test_metrics.py       # checks the frozen scoring code (6 hand-computed tests, numpy only)
 ```
 Without activating, prefix commands with `uv run`, e.g. `uv run python scripts/prepare_data.py`.
 To add a package: `uv add <package>`, then commit `pyproject.toml` and `uv.lock` together. Never edit `uv.lock` by hand.
@@ -42,6 +43,7 @@ Challenge brief: [docs/challenge-1-21-brief.md](docs/challenge-1-21-brief.md). T
 | `variants/b1_human/` | B1: `config.yaml`, `model.py`, `NOTES.md` | B1 person |
 | `variants/b2_agent/`, `b3_agent/` | agent workspaces (`config.yaml`, `model.py`) | only the agent |
 | `agent/` | agent loop, LLM calls, paper search, sandbox | C, D |
+| `tests/` | hand-computed tests for `src/steelseg/metrics.py` | anyone (never change `src/` to make a test pass) |
 | `logs/<variant>/` | one folder per variant: `runs.jsonl`, `llm_calls.jsonl`, `decisions.jsonl`, `test_results.jsonl`, `time_log.csv` | written by code (time log by hand), only on that variant's branch |
 | `report/` | `make_report.py` → comparison table + figures | A |
 | `data/raw/{train,val,test}/` | the 171 original pairs from Zenodo, split 144/20/7 | nobody (read only) |

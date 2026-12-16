@@ -24,6 +24,11 @@ def jl(name):
     return [r for v in V for r in logs.read(v, name)]
 
 
+def dice(iou):
+    """Dice from the pooled IoU of the frozen scorer: Dice = 2 IoU / (1 + IoU) (checked in tests/test_metrics.py)."""
+    return 2 * iou / (1 + iou)
+
+
 def time_rows():
     for v in V:
         p = logs.path(v, "time_log.csv")
@@ -42,14 +47,15 @@ def main():
         if row["counts_for_comparison"].strip().lower() in ("1", "yes", "true"):
             m = (datetime.fromisoformat(row["end"]) - datetime.fromisoformat(row["start"])).total_seconds() / 60
             minutes[row["variant"]] += m
-    lines = ["| Variant | mIoU | IoU martensite | Frac. error MAE (pp) | Human min | Compute min | LLM calls | LLM cost $ |",
-             "|---|---|---|---|---|---|---|---|"]
+    lines = ["| Variant | mIoU | IoU martensite | Dice martensite | Frac. error MAE (pp) | Human min | Compute min | LLM calls | LLM cost $ |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for v in V:
         ms = lambda k: np.array([r["metrics"][k] for r in tests.get(v, [])])
         f = lambda a: f"{a.mean():.3f} ± {a.std():.3f}" if len(a) else "-"
         comp = sum(r.get("train_minutes", 0) for r in runs if r["variant"] == v)
         calls = [c for c in llm if c["variant"] == v]
-        lines.append(f"| {v.upper()} | {f(ms('miou'))} | {f(ms('iou_martensite'))} | {f(ms('frac_err_pp_mae'))} | "
+        lines.append(f"| {v.upper()} | {f(ms('miou'))} | {f(ms('iou_martensite'))} | {f(dice(ms('iou_martensite')))} | "
+                     f"{f(ms('frac_err_pp_mae'))} | "
                      f"{minutes[v]:.0f} | {comp:.1f} | {len(calls)} | {sum(c['cost_usd'] for c in calls):.2f} |")
     (ROOT / "report/comparison.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
