@@ -7,3 +7,4 @@ One line per team decision that changes the spec, split or rules. Newest at the 
 | 15 Dec | Raw data (171 pairs) kept in git under `data/raw/` | Zenodo is a 3.6 GB zip and hard to reach; 35 MB is fine | team |
 | 15 Dec | Damage pixels (yellow) -> 255 ignore (final) | Challenge has only ferrite/martensite/ignore; organiser did not answer | team |
 | 15 Dec | Split stored as folders `data/raw/{train,val,test}` (144/20/7) instead of lists | Easier to see and use | team |
+| 16 Dec | Environments managed with uv: dependencies in `pyproject.toml`, exact versions in `uv.lock`; `requirements.txt` kept for pip/Colab | Everyone (and the client) gets the same library versions | Arthur |

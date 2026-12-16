@@ -4,9 +4,20 @@ Ferrite/martensite segmentation of DP800 SEM images. We compare B0 (baseline), B
 B2 (one Claude model) and B3 (cheap + strong Claude model) under the same budget and scoring.
 
 ## Setup (once per person)
+**With [uv](https://docs.astral.sh/uv/) (recommended).** Dependencies are listed in `pyproject.toml`; the exact versions
+everyone uses are pinned in `uv.lock` (both in git).
+```bash
+uv sync                            # creates .venv/ with the exact versions from uv.lock
+.venv\Scripts\activate             # Windows (macOS/Linux: source .venv/bin/activate)
+python scripts/prepare_data.py     # data/raw/{train,val,test} (in git) -> data/processed/ (labels 0/1/255)
+```
+Without activating, prefix commands with `uv run`, e.g. `uv run python scripts/prepare_data.py`.
+To add a package: `uv add <package>`, then commit `pyproject.toml` and `uv.lock` together. Never edit `uv.lock` by hand.
+
+**Without uv (e.g. Google Colab).** `requirements.txt` is kept for pip (minimum versions only, not pinned):
 ```bash
 pip install -r requirements.txt && pip install -e .
-python scripts/prepare_data.py     # data/raw/{train,val,test} (in git) -> data/processed/ (labels 0/1/255)
+python scripts/prepare_data.py
 ```
 The raw data is already in git, split into folders: `data/raw/train` (144), `data/raw/val` (20), `data/raw/test` (7),
 each with `input/` (SEM images) and `output/` (masks). `download_data.py` + `make_split.py` only rebuild it from Zenodo.
