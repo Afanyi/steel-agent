@@ -46,6 +46,7 @@ Challenge brief: [docs/challenge-1-21-brief.md](docs/challenge-1-21-brief.md). T
 | `tests/` | hand-computed tests for `src/steelseg/metrics.py` | anyone (never change `src/` to make a test pass) |
 | `logs/<variant>/` | one folder per variant: `runs.jsonl`, `llm_calls.jsonl`, `decisions.jsonl`, `test_results.jsonl`, `time_log.csv` | written by code (time log by hand), only on that variant's branch |
 | `report/` | `make_report.py` → comparison table + figures | A |
+| `test_set.sha256` | SHA-256 seal of the 14 test files, checked by `scripts/seal_test_set.py` | nobody (written once) |
 | `data/raw/{train,val,test}/` | the 171 original pairs from Zenodo, split 144/20/7 | nobody (read only) |
 | `data/processed/`, `outputs/` | converted data, weights, predictions | **not in git** |
 
@@ -56,6 +57,7 @@ python -m steelseg.train --variant b1 --dir variants/b1_human --try 1 \
        --hypothesis "..." --reason "..." --source "doi:..."                             # B1, one try
 python -m agent.loop --variant b2                                                      # B2 (or b3)
 python -m steelseg.evaluate --run-id <run_id> --final                                  # test set, final runs only
+python scripts/seal_test_set.py                                                        # test set unchanged + used once per run
 python report/make_report.py
 ```
 How we work: [docs/how-we-work.md](docs/how-we-work.md). Data details: [docs/data.md](docs/data.md).
