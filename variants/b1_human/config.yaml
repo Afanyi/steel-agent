@@ -1,9 +1,9 @@
-# B1 try 2 (hypothesis H4): B0 + nnU-Net intensity augmentation during training (train_transform in model.py).
-# Try 1 (CLAHE) was discarded, so everything else is B0 again.
+# B1 try 3 (hypothesis H1): B0 + class-weighted cross-entropy (build_loss in model.py). Tries 1 and 2 discarded.
 arch: Unet
 encoder: resnet34
-pretrained: true      # ImageNet weights
-intensity_aug: true   # noise, blur, brightness, contrast, low resolution, gamma (nnU-Net defaults)
+pretrained: true               # ImageNet weights
+class_weights: [0.573, 1.427]  # [ferrite, martensite] = inverse pixel frequency on the 144 train masks
+                               # (ferrite 71.4 %, martensite 28.6 %), scaled to mean 1
 lr: 0.001
 weight_decay: 0.0001
 epochs: 50
