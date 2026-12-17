@@ -1,70 +1,84 @@
-"""B1 try 1 (hypothesis A): CLAHE contrast normalisation per image, then the B0 U-Net.
+"""B1 try 2 (hypothesis H4): B0 + intensity augmentation as in nnU-Net (training only).
 
-Variant contract (same for every variant):
-  build_model(cfg) -> nn.Module          REQUIRED. Input (N,1,512,512) in [0,1], output logits (N,2,H,W).
-  build_loss / train_transform / build_optimizer: optional, B1 uses the defaults (CE + Dice, flips/rotations, AdamW).
+Try 1 (CLAHE) was discarded, so the model is B0's again (plain U-Net + ResNet34).
+New: train_transform = B0's flips/90-degree rotations, then the intensity part of the nnU-Net default augmentation
+(Gaussian noise, Gaussian blur, brightness, contrast, low resolution, gamma), with nnU-Net's probabilities and ranges
+(nnunetv2/training/nnUNetTrainer/nnUNetTrainer.py, get_training_transforms). nnU-Net applies these to z-scored images,
+so we z-score each image, augment, and map back to its own mean/std. Val/test images are never augmented.
 
-Why CLAHE sits inside forward(): the frozen pipeline only lets a variant change the TRAINING transform; validation
-and test images go straight to the model. Putting CLAHE in forward() applies exactly the same preprocessing to
-train, val and test, without touching the frozen code. It has no trainable weights and runs on the CPU (numpy).
-Settings in config.yaml: clahe (on/off), clahe_clip_limit (OpenCV-style clip limit), clahe_tiles (tiles per side)."""
+Variant contract: build_model(cfg) REQUIRED; train_transform(img, mask) optional (used here); loss/optimizer: defaults."""
+import random
+
 import numpy as np
 import segmentation_models_pytorch as smp
 import torch
-import torch.nn as nn
+import torch.nn.functional as F
 
+from steelseg.data import default_train_transform
 
-def clahe(img, clip_limit=2.0, tiles=8):
-    """Contrast Limited Adaptive Histogram Equalization (Zuiderveld 1994) for one uint8 HxW image.
-    Per tile: histogram, clipped at clip_limit x the mean bin height, excess spread evenly over all bins,
-    cumulative histogram = grey-value mapping. Each pixel is mapped with a bilinear blend of the 4 nearest
-    tiles' mappings, so there are no tile edges. Same idea as OpenCV's createCLAHE(clipLimit, tileGridSize)."""
-    h, w = img.shape
-    th, tw = -(-h // tiles), -(-w // tiles)                      # tile size, rounded up
-    pad = np.pad(img, ((0, th * tiles - h), (0, tw * tiles - w)), mode="reflect")
-    t = pad.reshape(tiles, th, tiles, tw).transpose(0, 2, 1, 3).reshape(tiles * tiles, th * tw)
-    hist = np.stack([np.bincount(r, minlength=256) for r in t]).astype(np.float64)   # (tiles², 256)
-    n = th * tw
-    limit = max(1.0, clip_limit * n / 256)
-    excess = np.clip(hist - limit, 0, None).sum(1, keepdims=True)
-    hist = np.minimum(hist, limit) + excess / 256
-    lut = (np.cumsum(hist, 1) * (255.0 / n)).reshape(tiles, tiles, 256)
-    def axis(size, ts):
-        g = (np.arange(size) + 0.5) / ts - 0.5                   # position in tile-centre units
-        f = np.floor(g).astype(int)
-        return np.clip(f, 0, tiles - 1), np.clip(f + 1, 0, tiles - 1), (g - f)
-    y0, y1, wy = axis(h, th)
-    x0, x1, wx = axis(w, tw)
-    y0, y1, wy = y0[:, None], y1[:, None], wy[:, None]
-    v = img.astype(int)
-    top = (1 - wx) * lut[y0, x0, v] + wx * lut[y0, x1, v]
-    bot = (1 - wx) * lut[y1, x0, v] + wx * lut[y1, x1, v]
-    return np.clip((1 - wy) * top + wy * bot, 0, 255)
-
-
-class ClaheUnet(nn.Module):
-    def __init__(self, cfg):
-        super().__init__()
-        self.use_clahe = bool(cfg.get("clahe", True))
-        self.clip, self.tiles = float(cfg.get("clahe_clip_limit", 2.0)), int(cfg.get("clahe_tiles", 8))
-        self.net = getattr(smp, cfg.get("arch", "Unet"))(
-            encoder_name=cfg.get("encoder", "resnet34"),
-            encoder_weights="imagenet" if cfg.get("pretrained", True) else None,
-            in_channels=1,
-            classes=2,
-        )
-
-    @torch.no_grad()
-    def preprocess(self, x):
-        imgs = (x[:, 0].clamp(0, 1) * 255).round().to(torch.uint8).cpu().numpy()
-        out = np.stack([clahe(i, self.clip, self.tiles) for i in imgs]) / 255.0
-        return torch.from_numpy(out).to(x.device, x.dtype)[:, None]
-
-    def forward(self, x):
-        if self.use_clahe:
-            x = self.preprocess(x)
-        return self.net(x)
+_CFG = {}
 
 
 def build_model(cfg):
-    return ClaheUnet(cfg)
+    _CFG.clear(); _CFG.update(cfg)  # train_transform has no cfg argument, so it reads the switches from here
+    return getattr(smp, cfg.get("arch", "Unet"))(
+        encoder_name=cfg.get("encoder", "resnet34"),
+        encoder_weights="imagenet" if cfg.get("pretrained", True) else None,
+        in_channels=1,
+        classes=2,
+    )
+
+
+def _bg(lo, hi):
+    """nnU-Net BGContrast sampling: half the time a factor below 1, else above 1."""
+    return random.uniform(lo, min(1.0, hi)) if random.random() < 0.5 and lo < 1 else random.uniform(max(lo, 1.0), hi)
+
+
+def _blur(x, sigma):
+    r = int(np.ceil(3 * sigma))
+    k = torch.exp(-torch.arange(-r, r + 1, dtype=torch.float32) ** 2 / (2 * sigma ** 2)); k = k / k.sum()
+    x = F.conv2d(F.pad(x[None, None], (r, r, 0, 0), mode="reflect"), k.view(1, 1, 1, -1))
+    x = F.conv2d(F.pad(x, (0, 0, r, r), mode="reflect"), k.view(1, 1, -1, 1))
+    return x[0, 0]
+
+
+def _gamma(x, g, invert):
+    if invert:
+        x = -x
+    mean, std = x.mean(), x.std()
+    mn, rng = x.min(), x.max() - x.min()
+    x = ((x - mn) / (rng + 1e-7)) ** g * (rng + 1e-7) + mn
+    x = (x - x.mean()) / (x.std() + 1e-8) * std + mean  # retain stats (p_retain_stats=1)
+    return -x if invert else x
+
+
+def intensity_augment(img):
+    """img: HxW float in [0,1]. Same order, probabilities and ranges as nnU-Net's default training transforms."""
+    x = torch.from_numpy(np.ascontiguousarray(img, dtype=np.float32))
+    mean, std = x.mean(), x.std().clamp(min=1e-6)
+    x = (x - mean) / std                                                  # z-score as in nnU-Net
+    if random.random() < 0.1:                                             # Gaussian noise, variance (0, 0.1)
+        x = x + torch.randn_like(x) * np.sqrt(random.uniform(0, 0.1))
+    if random.random() < 0.2 and random.random() < 0.5:                   # Gaussian blur, sigma (0.5, 1)
+        x = _blur(x, random.uniform(0.5, 1.0))
+    if random.random() < 0.15:                                            # brightness (multiplicative) 0.75-1.25
+        x = x * _bg(0.75, 1.25)
+    if random.random() < 0.15:                                            # contrast 0.75-1.25, preserve range
+        lo, hi, m = x.min(), x.max(), x.mean()
+        x = ((x - m) * _bg(0.75, 1.25) + m).clamp(lo, hi)
+    if random.random() < 0.25 and random.random() < 0.5:                  # low resolution, scale (0.5, 1)
+        h, w = x.shape; s = random.uniform(0.5, 1.0)
+        small = F.interpolate(x[None, None], size=(max(1, round(h * s)), max(1, round(w * s))), mode="nearest")
+        x = F.interpolate(small, size=(h, w), mode="bicubic", align_corners=False)[0, 0]
+    if random.random() < 0.1:                                             # gamma on inverted image, 0.7-1.5
+        x = _gamma(x, _bg(0.7, 1.5), invert=True)
+    if random.random() < 0.3:                                             # gamma, 0.7-1.5
+        x = _gamma(x, _bg(0.7, 1.5), invert=False)
+    return (x * std + mean).clamp(0, 1).numpy()                           # back to [0,1] grey values
+
+
+def train_transform(img, mask):
+    img, mask = default_train_transform(img, mask)                        # B0: flips + 90-degree rotations
+    if _CFG.get("intensity_aug", True):
+        img = intensity_augment(img)
+    return img, mask

@@ -1,10 +1,9 @@
-# B1 try 1 (hypothesis A): B0 + CLAHE per image (in model.py forward, so train, val and test alike).
+# B1 try 2 (hypothesis H4): B0 + nnU-Net intensity augmentation during training (train_transform in model.py).
+# Try 1 (CLAHE) was discarded, so everything else is B0 again.
 arch: Unet
 encoder: resnet34
 pretrained: true      # ImageNet weights
-clahe: true
-clahe_clip_limit: 2.0 # OpenCV default; higher = stronger contrast boost
-clahe_tiles: 8        # 8 x 8 tiles of 64 px on a 512 px image
+intensity_aug: true   # noise, blur, brightness, contrast, low resolution, gamma (nnU-Net defaults)
 lr: 0.001
 weight_decay: 0.0001
 epochs: 50
