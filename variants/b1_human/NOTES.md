@@ -9,7 +9,7 @@ Rules: B1 was done by 3 team members WITH AI assistance (Claude: paper search an
 | 2 | H6 | TopK + Dice loss (CE only on the hardest pixels) | Medghalchi et al. 2024 Sec. 2.1.1 / Fig. 4d (tested on our dataset); Ma et al. 2021, Med Image Anal 71, 102035, doi:10.1016/j.media.2021.102035 (Dice + TopK among the most robust). Caveat: Medghalchi found no significant difference between losses | try 5: discarded (−0.0488) |
 | 3 | H8 | 50 % dropout before the segmentation head (from teammate) | C. Shen et al., "A generic high-throughput microstructure classification and quantification method for regular SEM images of complex steel microstructures combining EBSD labeling and deep learning", J. Mater. Sci. Technol. 93, 191–204 (2021), doi:10.1016/j.jmst.2021.04.009, Sec. 2.2.1: U-Net on DP-steel SEM, "batch normalization and dropout regularization with a rate of 50%" against overfitting. Caveats: no ablation (setup found by trial and error), placement of dropout not specified, their U-Net is trained from scratch on 248 128-px patches; B0 shows little overfitting (best epoch 41/50) | try 6: discarded (−0.0028) |
 | 4 | C | Boundary-weighted cross-entropy | Ronneberger et al. 2015, Eq. 2 border term; our band version is an approximation. Similar reweighting idea as H1, which lost | try 7: discarded (−0.0009) |
-| 5 | H9 | Test-time augmentation by mirroring (val/test prediction averaged over 4 mirrors) | Isensee et al. 2021, nnU-Net, Nature Methods 18, 203–211, doi:10.1038/s41592-020-01008-z, Methods/Inference (fixed default); used by Medghalchi et al. 2024 on our dataset. Overlap: B2 also kept a TTA (its try 2), found without a paper | try 8 |
+| 5 | H9 | Test-time augmentation by mirroring (val/test prediction averaged over 4 mirrors) | Isensee et al. 2021, nnU-Net, Nature Methods 18, 203–211, doi:10.1038/s41592-020-01008-z, Methods/Inference (fixed default); used by Medghalchi et al. 2024 on our dataset. Overlap: B2 also kept a TTA (its try 2), found without a paper | try 8: kept (+0.0021) |
 | 6 | H7 | Elastic deformation augmentation | Ronneberger et al. 2015 Sec. 3.1; Medghalchi Sec. 2.1.1 (geometric aug, no significant difference). Related to B2's kept affine aug | planned |
 | – | A | CLAHE | Zuiderveld 1994 | try 1: discarded (−0.0085) |
 | – | H4 | nnU-Net intensity augmentation | Medghalchi et al. 2024 | try 2: discarded (−0.0021) |
@@ -72,5 +72,8 @@ Sequential: keep a try only if val mIoU beats the best so far (B0: 0.8589).
 - Hypothesis: SEM microstructures have no preferred orientation, so mirrored images are equally valid inputs; averaging the 4 predictions smooths random errors at phase boundaries and raises val mIoU.
 - Source: F. Isensee, P. F. Jaeger, S. A. A. Kohl, J. Petersen, K. H. Maier-Hein, "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation", *Nature Methods* 18, 203–211 (2021), doi:10.1038/s41592-020-01008-z, Methods, Inference: "Test time augmentation by mirroring along all axes is applied". Medghalchi et al. 2024 used nnU-Net on this dataset.
 - Caveats: the model is retrained for this try, so the result also contains seed noise (~0.002); expected effect small. B2 also kept a TTA (its try 2), reached by the agent's own reasoning; B1 reached it via the nnU-Net paper.
-- Result (val mIoU / frac. error):  kept / discarded
+- Result: val mIoU 0.8610 (best so far try 4: 0.8589, +0.0021) → KEPT. Gain is about the size of seed noise; the 3-seed final eval will show whether it holds.
+
+## Final B1 configuration
+B0 + ImageNet→MicroNet ResNet34 encoder (H5, try 4) + mirror test-time augmentation (H9, try 8). Best val mIoU 0.8610 (B0 0.8589). 8 tries: 2 kept, 6 discarded. Final eval: 3 seeds + test (report/final_eval.py).
 
