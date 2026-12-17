@@ -1,9 +1,9 @@
-# B1 try 5 (hypothesis H6): kept try 4 (MicroNet encoder) + TopK + Dice loss (build_loss in model.py).
+# B1 try 6 (hypothesis H8): kept try 4 (MicroNet encoder) + 50 % dropout before the segmentation head (Shen et al. 2021).
 arch: Unet
 encoder: resnet34
 pretrained: true
 encoder_weights: imagenet-micronet   # kept from try 4 (B0: imagenet)
-topk_percent: 10                     # CE on the hardest 10 % of pixels (nnU-Net TopK10)
+head_dropout: 0.5                    # B0: none
 lr: 0.001
 weight_decay: 0.0001
 epochs: 50

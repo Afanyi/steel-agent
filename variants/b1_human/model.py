@@ -1,19 +1,18 @@
-"""B1 try 5 (hypothesis H6): kept state of try 4 (MicroNet encoder) + TopK + Dice loss.
+"""B1 try 6 (hypothesis H8): kept state of try 4 (MicroNet encoder) + 50 % dropout before the segmentation head.
 
-Loss (new, build_loss): cross-entropy averaged only over the hardest k % of pixels (TopK, k = 10 as nnU-Net's
-TopKLoss / DC_and_topk_loss) + B0's soft Dice. Medghalchi et al. 2024 Sec. 2.1.1 tested TopK + Dice on this dataset;
-Ma et al. 2021, Med Image Anal 71, 102035: compound losses such as Dice + TopK were the most robust.
-Encoder (kept from try 4):  ResNet34 pretrained on ImageNet and then fine-tuned on MicroNet (>100k micrographs),
+Try 5 (TopK + Dice) was discarded, so the loss is B0's default again. New: nn.Dropout(p=0.5) on the decoder output,
+right before the segmentation head (3x3 conv) (active in training only; model.eval() switches it off).
+Shen et al. 2021, J. Mater. Sci. Technol. 93, 191-204, doi:10.1016/j.jmst.2021.04.009, Sec. 2.2.1: U-Net for SEM
+images of DP steel with "batch normalization and dropout regularization with a rate of 50%" against overfitting.
+Encoder (kept from try 4): ResNet34 pretrained on ImageNet and then fine-tuned on MicroNet (>100k micrographs),
 Stuckner et al. 2022, npj Comput Mater 8, 200, doi:10.1038/s41524-022-00878-5. Weights: NASA, MIT licence,
 github.com/nasa/pretrained-microscopy-models (same URL as pmm.util.get_pretrained_microscopynet_url).
 The 3-channel first conv is summed to 1 channel, as segmentation_models_pytorch does for ImageNet weights.
 
-Variant contract: build_model(cfg) REQUIRED; build_loss(cfg) optional (used); train_transform / optimizer: defaults."""
+Variant contract: build_model(cfg) REQUIRED; loss / train_transform / optimizer: defaults."""
 import segmentation_models_pytorch as smp
 import torch
-import torch.nn.functional as F
-
-IGNORE = 255
+import torch.nn as nn
 
 URL = ("https://nasa-public-data.s3.amazonaws.com/microscopy_segmentation_models/"
        "{encoder}_pretrained_imagenet-microscopynet_v1.0.pth.tar")
@@ -35,21 +34,7 @@ def build_model(cfg):
         sd = {k: v for k, v in sd.items() if not k.startswith("fc.")}  # classifier head is not used
         sd["conv1.weight"] = sd["conv1.weight"].sum(1, keepdim=True)    # RGB -> 1 grey channel
         model.encoder.load_state_dict(sd, strict=True)
+    p = float(cfg.get("head_dropout", 0.0))
+    if p > 0:
+        model.segmentation_head = nn.Sequential(nn.Dropout(p), model.segmentation_head)
     return model
-
-
-def build_loss(cfg):
-    """TopK cross-entropy (hardest topk_percent % of all pixels, ignore pixels count as 0 like in nnU-Net) + soft Dice."""
-    k = float(cfg.get("topk_percent", 10))
-
-    def loss(logits, target):
-        ce = F.cross_entropy(logits, target, ignore_index=IGNORE, reduction="none").view(-1)
-        ce = torch.topk(ce, max(1, int(ce.numel() * k / 100)), sorted=False).values.mean()
-        valid = target != IGNORE
-        t = torch.where(valid, target, torch.zeros_like(target))
-        keep = valid.float().unsqueeze(1)
-        prob = logits.softmax(1) * keep
-        onehot = F.one_hot(t, logits.shape[1]).permute(0, 3, 1, 2).float() * keep
-        inter, denom = (prob * onehot).sum((0, 2, 3)), (prob + onehot).sum((0, 2, 3))
-        return ce + (1 - ((2 * inter + 1) / (denom + 1)).mean())          # same Dice as B0
-    return loss
