@@ -1,39 +1,33 @@
-"""B1 try 3 (hypothesis H1): B0 + class-weighted cross-entropy (Dice unchanged).
+"""B1 try 4 (hypothesis H5): B0 with a microscopy-pretrained encoder (ImageNet -> MicroNet) instead of ImageNet only.
 
-Tries 1 (CLAHE) and 2 (H4 augmentation) were discarded, so the model is B0's again (plain U-Net + ResNet34,
-default flips/rotations, default AdamW). New: build_loss = cross-entropy with a weight per class (w_c in
-Ronneberger et al. 2015, Eq. 2: weight map that balances class frequencies) + B0's soft Dice.
+Tries 1-3 were discarded, so everything is B0 (U-Net + ResNet34, default loss, flips/rotations, AdamW) except the
+encoder's starting weights: ResNet34 pretrained on ImageNet and then fine-tuned on MicroNet (>100k micrographs),
+Stuckner et al. 2022, npj Comput Mater 8, 200, doi:10.1038/s41524-022-00878-5. Weights: NASA, MIT licence,
+github.com/nasa/pretrained-microscopy-models (same URL as pmm.util.get_pretrained_microscopynet_url).
+The 3-channel first conv is summed to 1 channel, as segmentation_models_pytorch does for ImageNet weights.
 
-Variant contract: build_model(cfg) REQUIRED; build_loss(cfg) optional (used here); train_transform / build_optimizer: defaults."""
+Variant contract: build_model(cfg) REQUIRED; loss / train_transform / optimizer: defaults."""
 import segmentation_models_pytorch as smp
 import torch
-import torch.nn.functional as F
 
-IGNORE = 255
+URL = ("https://nasa-public-data.s3.amazonaws.com/microscopy_segmentation_models/"
+       "{encoder}_pretrained_imagenet-microscopynet_v1.0.pth.tar")
 
 
 def build_model(cfg):
-    return getattr(smp, cfg.get("arch", "Unet"))(
+    weights = cfg.get("encoder_weights", "imagenet")
+    pretrained = cfg.get("pretrained", True)
+    model = getattr(smp, cfg.get("arch", "Unet"))(
         encoder_name=cfg.get("encoder", "resnet34"),
-        encoder_weights="imagenet" if cfg.get("pretrained", True) else None,
+        encoder_weights="imagenet" if pretrained and weights == "imagenet" else None,
         in_channels=1,
         classes=2,
     )
-
-
-def build_loss(cfg):
-    """Class-weighted CE + soft Dice. With class_weights [1, 1] this is exactly B0's default loss."""
-    cw = torch.tensor(cfg.get("class_weights", [1.0, 1.0]), dtype=torch.float32)
-
-    def loss(logits, target):
-        valid = target != IGNORE
-        t = torch.where(valid, target, torch.zeros_like(target))
-        weight = cw.to(logits.device)[t] * valid.float()                 # w_c per pixel, 0 on ignore
-        ce = F.cross_entropy(logits, target, ignore_index=IGNORE, reduction="none")
-        ce = (ce * weight).sum() / weight.sum().clamp(min=1e-6)          # weighted mean
-        keep = valid.float().unsqueeze(1)
-        prob = logits.softmax(1) * keep
-        onehot = F.one_hot(t, logits.shape[1]).permute(0, 3, 1, 2).float() * keep
-        inter, denom = (prob * onehot).sum((0, 2, 3)), (prob + onehot).sum((0, 2, 3))
-        return ce + (1 - ((2 * inter + 1) / (denom + 1)).mean())         # same Dice as B0
-    return loss
+    if pretrained and weights == "imagenet-micronet":
+        sd = torch.hub.load_state_dict_from_url(URL.format(encoder=cfg.get("encoder", "resnet34")),
+                                                map_location="cpu", weights_only=True)
+        sd = {k.replace("module.", ""): v for k, v in sd.items()}
+        sd = {k: v for k, v in sd.items() if not k.startswith("fc.")}  # classifier head is not used
+        sd["conv1.weight"] = sd["conv1.weight"].sum(1, keepdim=True)    # RGB -> 1 grey channel
+        model.encoder.load_state_dict(sd, strict=True)
+    return model

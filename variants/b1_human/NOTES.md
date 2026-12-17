@@ -2,14 +2,17 @@
 
 Rules: no ChatGPT/Claude. Papers, Google, docs only. Log your time in logs/b1/time_log.csv.
 
-## Plan (ranked: most to least promising, after reading the papers)
+## Plan (ranked, updated after tries 1-3: three input/loss changes lost, so representation first)
 | Rank | | Hypothesis | Paper basis | Status |
 |---|---|---|---|---|
-| 1 | H4 | Intensity augmentation (noise, blur, brightness, contrast, gamma) | Medghalchi et al. 2024 (our dataset), Sec. 2.1.1 p. 3: their nnU-Net trains with exactly these; Ronneberger et al. 2015 Sec. 3.1: robustness to grey-value variation. B0 has only flips/rotations | try 2: discarded |
-| 2 | H1 | Class-weighted cross-entropy (inverse class frequency) | Ronneberger et al. 2015, Eq. 2 (w_c balances class frequencies). Azimi et al. 2018 Table 2 balance 4 steel classes by patch stride, not ferrite vs martensite (weaker). Martensite = 28.6 % of train pixels, lower IoU | planned (try 3) |
-| 3 | C | Boundary-weighted cross-entropy | Ronneberger et al. 2015, Eq. 2 border term (w0 = 10, sigma ~ 5 px); our band version is an approximation | planned (try 4) |
-| 4 | H3 | Deeper encoder: ResNet50 instead of ResNet34 (from teammate) | Azimi et al. 2018, Sec. 6 Discussion: "deeper networks show better results than shallower ones i.e. depth matters" (Table 1). Caveat: their comparisons also change training strategy (VGG19 features + SVM 64.84 % vs fine-tuned VGG16 66.50 %), so depth is not isolated. VGG16 would be shallower than ResNet34, so only ResNet50 tests "deeper". Risk: ~1.5–2× slower per step, may hit the 15-min limit (then report stopped_by: time_limit) | planned (try 5) |
-| – | A | CLAHE | Zuiderveld 1994 (algorithm only) | try 1: discarded |
+| 1 | H5 | Encoder pretrained ImageNet → MicroNet (microscopy) instead of ImageNet | Stuckner et al. 2022, npj Comput Mater 8, 200, doi:10.1038/s41524-022-00878-5: ImageNet→MicroNet pretraining "often provided the best results"; same ResNet34 + U-Net, same runtime. Caveat: with full training data the gain there was ~0 | try 4 |
+| 2 | H6 | TopK + Dice loss (CE only on the hardest pixels) | Medghalchi et al. 2024 Sec. 2.1.1 / Fig. 4d (tested on our dataset); Ma et al. 2021, Med Image Anal 71, 102035, doi:10.1016/j.media.2021.102035 (Dice + TopK among the most robust). Caveat: Medghalchi found no significant difference between losses | planned |
+| 3 | C | Boundary-weighted cross-entropy | Ronneberger et al. 2015, Eq. 2 border term; our band version is an approximation. Similar reweighting idea as H1, which lost | planned |
+| 4 | H3 | Deeper encoder ResNet50 (from teammate) | Azimi et al. 2018 Sec. 6 "depth matters" (not isolated in their tables). Risk: may hit the 15-min limit | planned |
+| 5 | H7 | Elastic deformation augmentation | Ronneberger et al. 2015 Sec. 3.1; Medghalchi Sec. 2.1.1 (geometric aug, no significant difference). Related to B2's kept affine aug | planned |
+| – | A | CLAHE | Zuiderveld 1994 | try 1: discarded (−0.0085) |
+| – | H4 | nnU-Net intensity augmentation | Medghalchi et al. 2024 | try 2: discarded (−0.0021) |
+| – | H1 | Class-weighted CE | Ronneberger et al. 2015 Eq. 2 | try 3: discarded (−0.0052) |
 Removed (no solid paper basis for our problem, team rule: every change must be justified by a paper and our problem):
 - H2 lr 1e-4: Azimi's 1e-4 is for their object-classification CNN, not segmentation; no segmentation paper found that shows a lower lr helps here.
 - D morphological post-processing: Medghalchi et al. 2024 (p. 3) deliberately use none, so small martensite islands are not removed.
@@ -36,5 +39,11 @@ Sequential: keep a try only if val mIoU beats the best so far (B0: 0.8589).
 - Change: B0 (tries 1 and 2 removed) + `build_loss`: cross-entropy weighted per class with inverse pixel frequency of the 144 train masks (ferrite 0.573, martensite 1.427; mean 1), soft Dice unchanged.
 - Hypothesis: martensite is the minority class (28.6 % of train pixels) and has the lower IoU in B0 (val 0.793 vs 0.925); weighting it up makes the model miss fewer martensite pixels, so martensite IoU and val mIoU go up.
 - Source: O. Ronneberger, P. Fischer, T. Brox, "U-Net: Convolutional Networks for Biomedical Image Segmentation", MICCAI 2015, LNCS 9351, doi:10.1007/978-3-319-24574-4_28, Sec. 3, Eq. 2 (w_c: weight map that balances class frequencies). Related: Azimi et al. 2018, Sci Rep 8, 2128, Table 2 (class balancing 87.98 → 90.97 %, done by sampling, not by loss weights).
+- Result: val mIoU 0.8537 (best so far B0 0.8589, −0.0052) → DISCARDED.
+
+## Try 4: microscopy-pretrained encoder (hypothesis H5)
+- Change: B0 (tries 1-3 removed), but the ResNet34 encoder starts from ImageNet → MicroNet weights (NASA, MIT licence, github.com/nasa/pretrained-microscopy-models) instead of ImageNet. First conv summed from 3 to 1 channel (as smp does for ImageNet). Everything else = B0.
+- Hypothesis: features learned on >100k micrographs (incl. steel) fit SEM phase contrast better than natural-image features, so val mIoU goes up.
+- Source: J. Stuckner, B. Harder, T. M. Smith, "Microstructure segmentation with deep learning encoders pre-trained on a large microscopy dataset", *npj Computational Materials* 8, 200 (2022), doi:10.1038/s41524-022-00878-5.
 - Result (val mIoU / frac. error):  kept / discarded
 

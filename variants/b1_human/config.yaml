@@ -1,9 +1,8 @@
-# B1 try 3 (hypothesis H1): B0 + class-weighted cross-entropy (build_loss in model.py). Tries 1 and 2 discarded.
+# B1 try 4 (hypothesis H5): B0 + encoder pretrained ImageNet -> MicroNet (Stuckner et al. 2022). Tries 1-3 discarded.
 arch: Unet
 encoder: resnet34
-pretrained: true               # ImageNet weights
-class_weights: [0.573, 1.427]  # [ferrite, martensite] = inverse pixel frequency on the 144 train masks
-                               # (ferrite 71.4 %, martensite 28.6 %), scaled to mean 1
+pretrained: true
+encoder_weights: imagenet-micronet   # B0: imagenet
 lr: 0.001
 weight_decay: 0.0001
 epochs: 50
