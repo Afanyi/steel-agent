@@ -1,26 +1,25 @@
-"""B1 try 7 (hypothesis C): kept state of try 4 (MicroNet encoder) + boundary-weighted cross-entropy (+ B0 Dice).
+"""B1 try 8 (hypothesis H9): kept state of try 4 (MicroNet encoder) + test-time augmentation by mirroring.
 
-Tries 5 (TopK) and 6 (dropout) were discarded. New: build_loss = CE with weight 1 + boundary_weight in a band of
-boundary_width px around ferrite/martensite boundaries (1 elsewhere, 0 on ignore) + B0's soft Dice. Idea: border term of
-the U-Net weight map, Ronneberger et al. 2015, Eq. 2 (there: extra weight on thin gaps between touching objects;
-here approximated as a band around all phase boundaries).
+Tries 5-7 were discarded. Training is exactly try 4. New: in eval mode (val and test), the prediction is the mean
+softmax over the 4 mirror versions of the image (none, flip x, flip y, flip both), each flipped back, as in nnU-Net's
+fixed inference ("Test time augmentation by mirroring along all axes is applied"; Isensee et al. 2021, Nature Methods
+18, 203-211, doi:10.1038/s41592-020-01008-z), the method Medghalchi et al. 2024 used on this dataset.
+forward() returns log(mean softmax), so argmax works as before. In training mode nothing changes.
 Encoder (kept from try 4): ResNet34 pretrained on ImageNet and then fine-tuned on MicroNet (>100k micrographs),
 Stuckner et al. 2022, npj Comput Mater 8, 200, doi:10.1038/s41524-022-00878-5. Weights: NASA, MIT licence,
 github.com/nasa/pretrained-microscopy-models (same URL as pmm.util.get_pretrained_microscopynet_url).
 The 3-channel first conv is summed to 1 channel, as segmentation_models_pytorch does for ImageNet weights.
 
-Variant contract: build_model(cfg) REQUIRED; build_loss(cfg) optional (used); train_transform / optimizer: defaults."""
+Variant contract: build_model(cfg) REQUIRED; loss / train_transform / optimizer: defaults."""
 import segmentation_models_pytorch as smp
 import torch
-import torch.nn.functional as F
-
-IGNORE = 255
+import torch.nn as nn
 
 URL = ("https://nasa-public-data.s3.amazonaws.com/microscopy_segmentation_models/"
        "{encoder}_pretrained_imagenet-microscopynet_v1.0.pth.tar")
 
 
-def build_model(cfg):
+def _build_unet(cfg):
     weights = cfg.get("encoder_weights", "imagenet")
     pretrained = cfg.get("pretrained", True)
     model = getattr(smp, cfg.get("arch", "Unet"))(
@@ -39,29 +38,21 @@ def build_model(cfg):
     return model
 
 
-def boundary_band(target, width):
-    """True where a pixel is within width//2 px of the other phase (ignore pixels excluded)."""
-    valid = target != IGNORE
-    t = torch.where(valid, target, torch.zeros_like(target)).float().unsqueeze(1)
-    k = int(width) | 1  # odd kernel
-    dil = F.max_pool2d(t, k, stride=1, padding=k // 2)
-    ero = -F.max_pool2d(-t, k, stride=1, padding=k // 2)
-    return ((dil - ero) > 0).squeeze(1) & valid
+class MirrorTTA(nn.Module):
+    def __init__(self, net, use_tta=True):
+        super().__init__()
+        self.net, self.use_tta = net, use_tta
+
+    def forward(self, x):
+        if self.training or not self.use_tta:
+            return self.net(x)
+        prob = 0
+        for dims in ([], [3], [2], [2, 3]):  # mirror along all axes (2D: x, y, both)
+            xi = torch.flip(x, dims) if dims else x
+            p = self.net(xi).softmax(1)
+            prob = prob + (torch.flip(p, dims) if dims else p)
+        return (prob / 4).clamp(min=1e-8).log()
 
 
-def build_loss(cfg):
-    """Boundary-weighted CE + soft Dice (Dice identical to B0's default loss)."""
-    w_b, width = float(cfg.get("boundary_weight", 2.0)), int(cfg.get("boundary_width", 5))
-
-    def loss(logits, target):
-        valid = target != IGNORE
-        t = torch.where(valid, target, torch.zeros_like(target))
-        weight = (1 + w_b * boundary_band(target, width).float()) * valid.float()
-        ce = F.cross_entropy(logits, target, ignore_index=IGNORE, reduction="none")
-        ce = (ce * weight).sum() / weight.sum().clamp(min=1e-6)
-        keep = valid.float().unsqueeze(1)
-        prob = logits.softmax(1) * keep
-        onehot = F.one_hot(t, logits.shape[1]).permute(0, 3, 1, 2).float() * keep
-        inter, denom = (prob * onehot).sum((0, 2, 3)), (prob + onehot).sum((0, 2, 3))
-        return ce + (1 - ((2 * inter + 1) / (denom + 1)).mean())
-    return loss
+def build_model(cfg):
+    return MirrorTTA(_build_unet(cfg), use_tta=bool(cfg.get("mirror_tta", True)))

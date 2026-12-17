@@ -1,6 +1,6 @@
 # B1 notes (one block per try)
 
-Rules: no ChatGPT/Claude. Papers, Google, docs only. Log your time in logs/b1/time_log.csv.
+Rules: B1 was done by 3 team members WITH AI assistance (Claude: paper search and checking, implementing the hypotheses, notebook). Every hypothesis must be justified by a cited paper and our problem; the humans chose which hypotheses to run and decided keep/discard. Time in logs/b1/time_log.csv.
 
 ## Plan (ranked, updated after tries 1-3: three input/loss changes lost, so representation first)
 | Rank | | Hypothesis | Paper basis | Status |
@@ -8,13 +8,14 @@ Rules: no ChatGPT/Claude. Papers, Google, docs only. Log your time in logs/b1/ti
 | 1 | H5 | Encoder pretrained ImageNet → MicroNet (microscopy) instead of ImageNet | Stuckner et al. 2022, npj Comput Mater 8, 200, doi:10.1038/s41524-022-00878-5: ImageNet→MicroNet pretraining "often provided the best results"; same ResNet34 + U-Net, same runtime. Caveat: with full training data the gain there was ~0 | try 4: kept (+0.00001, within noise) |
 | 2 | H6 | TopK + Dice loss (CE only on the hardest pixels) | Medghalchi et al. 2024 Sec. 2.1.1 / Fig. 4d (tested on our dataset); Ma et al. 2021, Med Image Anal 71, 102035, doi:10.1016/j.media.2021.102035 (Dice + TopK among the most robust). Caveat: Medghalchi found no significant difference between losses | try 5: discarded (−0.0488) |
 | 3 | H8 | 50 % dropout before the segmentation head (from teammate) | C. Shen et al., "A generic high-throughput microstructure classification and quantification method for regular SEM images of complex steel microstructures combining EBSD labeling and deep learning", J. Mater. Sci. Technol. 93, 191–204 (2021), doi:10.1016/j.jmst.2021.04.009, Sec. 2.2.1: U-Net on DP-steel SEM, "batch normalization and dropout regularization with a rate of 50%" against overfitting. Caveats: no ablation (setup found by trial and error), placement of dropout not specified, their U-Net is trained from scratch on 248 128-px patches; B0 shows little overfitting (best epoch 41/50) | try 6: discarded (−0.0028) |
-| 4 | C | Boundary-weighted cross-entropy | Ronneberger et al. 2015, Eq. 2 border term; our band version is an approximation. Similar reweighting idea as H1, which lost | try 7 |
-| 5 | H3 | Deeper encoder ResNet50 (from teammate) | Azimi et al. 2018 Sec. 6 "depth matters" (not isolated in their tables). Risk: may hit the 15-min limit | planned |
+| 4 | C | Boundary-weighted cross-entropy | Ronneberger et al. 2015, Eq. 2 border term; our band version is an approximation. Similar reweighting idea as H1, which lost | try 7: discarded (−0.0009) |
+| 5 | H9 | Test-time augmentation by mirroring (val/test prediction averaged over 4 mirrors) | Isensee et al. 2021, nnU-Net, Nature Methods 18, 203–211, doi:10.1038/s41592-020-01008-z, Methods/Inference (fixed default); used by Medghalchi et al. 2024 on our dataset. Overlap: B2 also kept a TTA (its try 2), found without a paper | try 8 |
 | 6 | H7 | Elastic deformation augmentation | Ronneberger et al. 2015 Sec. 3.1; Medghalchi Sec. 2.1.1 (geometric aug, no significant difference). Related to B2's kept affine aug | planned |
 | – | A | CLAHE | Zuiderveld 1994 | try 1: discarded (−0.0085) |
 | – | H4 | nnU-Net intensity augmentation | Medghalchi et al. 2024 | try 2: discarded (−0.0021) |
 | – | H1 | Class-weighted CE | Ronneberger et al. 2015 Eq. 2 | try 3: discarded (−0.0052) |
 Removed (no solid paper basis for our problem, team rule: every change must be justified by a paper and our problem):
+- H3 ResNet50: Azimi's "depth matters" is not isolated in their tables; Stuckner et al. 2022 compare encoder families, not depths, and find no clearly better family in-distribution (Table 4).
 - H2 lr 1e-4: Azimi's 1e-4 is for their object-classification CNN, not segmentation; no segmentation paper found that shows a lower lr helps here.
 - D morphological post-processing: Medghalchi et al. 2024 (p. 3) deliberately use none, so small martensite islands are not removed.
 - E Sobel edge channel: no paper found.
@@ -64,5 +65,12 @@ Sequential: keep a try only if val mIoU beats the best so far (B0: 0.8589).
 - Change: kept state of try 4 (MicroNet encoder; try 6 dropout removed) + `build_loss`: CE weighted ×3 in a band of 5 px (2 px each side) around ferrite/martensite boundaries, ×1 elsewhere, + B0's soft Dice.
 - Hypothesis: many remaining errors sit at phase boundaries; weighting them more sharpens boundaries, so martensite IoU and val mIoU go up.
 - Source: O. Ronneberger, P. Fischer, T. Brox, "U-Net: Convolutional Networks for Biomedical Image Segmentation", MICCAI 2015, LNCS 9351, doi:10.1007/978-3-319-24574-4_28, Sec. 3, Eq. 2 (border term of the weight map). Approximation: the paper weights thin gaps between touching objects (w0 = 10, sigma ≈ 5 px via distances d1, d2); we use a simpler band around all phase boundaries.
+- Result: val mIoU 0.8579 (best so far try 4: 0.8589, −0.0009) → DISCARDED (within seed noise). Back to the try-4 state.
+
+## Try 8: mirror test-time augmentation (hypothesis H9)
+- Change: kept state of try 4 (MicroNet encoder; try 7 boundary loss removed), training unchanged. In eval mode (val and test) the prediction is the mean softmax over the image and its 3 mirrored versions (flip x, flip y, both), each flipped back.
+- Hypothesis: SEM microstructures have no preferred orientation, so mirrored images are equally valid inputs; averaging the 4 predictions smooths random errors at phase boundaries and raises val mIoU.
+- Source: F. Isensee, P. F. Jaeger, S. A. A. Kohl, J. Petersen, K. H. Maier-Hein, "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation", *Nature Methods* 18, 203–211 (2021), doi:10.1038/s41592-020-01008-z, Methods, Inference: "Test time augmentation by mirroring along all axes is applied". Medghalchi et al. 2024 used nnU-Net on this dataset.
+- Caveats: the model is retrained for this try, so the result also contains seed noise (~0.002); expected effect small. B2 also kept a TTA (its try 2), reached by the agent's own reasoning; B1 reached it via the nnU-Net paper.
 - Result (val mIoU / frac. error):  kept / discarded
 
