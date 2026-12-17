@@ -1,9 +1,10 @@
-# B1 try 6 (hypothesis H8): kept try 4 (MicroNet encoder) + 50 % dropout before the segmentation head (Shen et al. 2021).
+# B1 try 7 (hypothesis C): kept try 4 (MicroNet encoder) + boundary-weighted cross-entropy (Ronneberger 2015, Eq. 2, approximated).
 arch: Unet
 encoder: resnet34
 pretrained: true
 encoder_weights: imagenet-micronet   # kept from try 4 (B0: imagenet)
-head_dropout: 0.5                    # B0: none
+boundary_weight: 2.0                 # CE weight x3 inside the boundary band, x1 elsewhere
+boundary_width: 5                    # band = pixels within 2 px of the other phase
 lr: 0.001
 weight_decay: 0.0001
 epochs: 50
