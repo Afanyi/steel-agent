@@ -1,6 +1,6 @@
 # Can a literature-guided research agent improve a steel phase-segmentation model as well as a researcher?
 
-**Team Ferrite & Furious** · MIC Hackathon 3 (Kalinin Group), Challenge 1.21 · [Summary](https://docs.google.com/document/d/1Bw0iC5tiQmK_Rw5gbFki9tmcLqFf9dS_MRDY3xtz-aQ/edit?usp=sharing) · [Video]([TODO: video link])
+**Team Ferrite & Furious** · MIC Hackathon 3 (Kalinin Group), Challenge 1.21 · [Summary](https://docs.google.com/document/d/1Bw0iC5tiQmK_Rw5gbFki9tmcLqFf9dS_MRDY3xtz-aQ/edit?usp=sharing) · [Video](https://drive.google.com/file/d/19zVuJctjcyxufp5tgPbJERTNI0326Oe8/view?usp=sharing)
 
 **Answer: yes. Researcher-led development (B1), a single-LLM agent (B2) and task-dependent LLM selection (B3) all reach the same test mIoU, 0.889, which is +0.005 over the common baseline B0. B1 needed 915 person-minutes of researcher effort; the agents needed $2–4 of LLM cost and no logged researcher time.** B3 matched B2 for 46 % less LLM cost.
 
